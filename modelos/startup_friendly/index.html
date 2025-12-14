@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SeuNome Aqui | Área Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Sora', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                blue: '#3b82f6',
+                purple: '#8b5cf6',
+                pink: '#ec4899',
+                yellow: '#facc15',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Sora', sans-serif;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
+      <!-- HEADER -->
+      <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+          <a href="#" class="text-2xl font-extrabold text-gray-900 flex items-center h-12 font-display">
+            SeuNome<span class="text-brand-purple">Aqui</span>
+          </a>
+          
+          <nav class="hidden md:flex items-center space-x-8 text-sm font-medium h-12">
+            <a href="#sobre" class="text-gray-600 hover:text-brand-purple transition-colors duration-300">Sobre</a>
+            <a href="#projetos" class="text-gray-600 hover:text-brand-purple transition-colors duration-300">Projetos</a>
+            <a href="#processo" class="text-gray-600 hover:text-brand-purple transition-colors duration-300">Meu Processo</a>
+            <a href="#contato" class="bg-brand-pink hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-300 ml-2 shadow-md">
+              Contato
+            </a>
+          </nav>
+
+          <button id="menu-toggle" class="md:hidden text-gray-900">
+            <i data-lucide="menu" id="menu-icon"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0">
+          <a href="#sobre" class="mobile-link block text-center py-4 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-purple">Sobre</a>
+          <a href="#projetos" class="mobile-link block text-center py-4 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-purple">Projetos</a>
+          <a href="#processo" class="mobile-link block text-center py-4 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-purple">Meu Processo</a>
+          <a href="#contato" class="mobile-link block text-center py-4 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-purple">Contato</a>
+        </div>
+      </header>
+
+      <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-white pt-16">
+          <div class="container mx-auto px-6 relative z-10">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 max-w-5xl mx-auto drop-shadow-sm font-display">
+              Especialista em RPA com <span class="text-brand-yellow">[Ferramenta]</span>
+            </h1>
+            <p class="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-medium">
+              Sou especialista em RPA com <strong>[Ferramenta]</strong>, mas seja qual for a tecnologia, minha prioridade é [sua proposta de valor, missão etc]. Aqui, haverá comentários sobre seus diferenciais e o que direciona seu trabalho.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-6">
+              <a href="#sobre" class="w-full md:w-auto bg-white text-brand-purple hover:bg-gray-100 font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Me conheça
+              </a>
+              <a href="#projetos" class="w-full md:w-auto bg-brand-pink hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Meus Projetos
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="sobre" class="py-20 md:py-32 bg-white">
+          <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+              <div class="md:col-span-2 scroll-reveal">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-brand-purple rounded-xl transform rotate-3 opacity-20"></div>
+                    <img 
+                      src="src/perfil.png" 
+                      alt="Foto profissional" 
+                      class="rounded-xl shadow-2xl mx-auto relative z-10 border-4 border-white"
+                      onerror="this.src='https://placehold.co/400x400/3b82f6/ffffff?text=Sua+Foto';"
+                    />
+                </div>
+              </div>
+              <div class="md:col-span-3 scroll-reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-display">Sobre mim</h2>
+                <div class="space-y-4 text-gray-600 leading-relaxed">
+                  <p>
+                    Olá! Sou o [SeuNome], especialista em RPA com foco em [foco do seu trabalho].
+                    Minha trajetória começou em [ano] como aprendiz de TI e evoluiu até [ponto que sua carreira alcançou]. 
+                    Foi nessa jornada que entendi: <strong>[alguma percepção que você desenvolveu e que passou a orientar sua atuação desde então]</strong> — e foi justamente isso que [efeito de ser guiado por esta percepção].
+                  </p>
+                  <p>
+                    Tenho sólida experiência com ferramentas como <strong class="text-brand-purple">[Ferramenta]</strong> e <strong class="text-brand-purple">[Ferramenta]</strong>, além de flexibilidade para desenvolver scripts em diversas linguagens como <strong class="text-brand-purple">[Ferramenta]</strong>, <strong class="text-brand-purple">[Ferramenta]</strong>, <strong class="text-brand-purple">[Ferramenta]</strong>, <strong class="text-brand-purple">[Ferramenta]</strong> e outros.
+                    Não importa a ferramenta, meu foco é entregar [descrição do que você entrega].
+                  </p>
+                  <p>
+                    Já participei em diversos projetos em áreas como [áreas em que você já atuou] — experiências que me deram uma visão ampla de como a automação pode ser um diferencial competitivo em qualquer negócio. Hoje, atuo como <strong>[modelo de trabalho/relação empregatícia]</strong> [posição ocupada junto às empresas], entregando [principal tipo de entrega] para [tipo(s) de cliente(s)].
+                  </p>
+                </div>
+                
+                <div class="mt-8">
+                  <h3 class="text-xl font-bold text-gray-900 mb-4 font-display">Principais competências e ferramentas</h3>
+                  <div class="flex flex-wrap gap-3">
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">Serviço</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">Serviço</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Integração]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                    <span class="bg-blue-50 text-brand-blue border border-blue-100 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-100 transition-colors">[Ferramenta]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projetos" class="py-20 md:py-32 bg-gray-50">
+          <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+              <h2 class="text-3xl md:text-4xl font-bold text-gray-900 font-display">Projetos em destaque</h2>
+              <p class="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">Cases de sucesso de automações desenvolvidas por mim que causaram impacto real no negócio dos clientes.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              
+              <!-- Project Card 1 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="file-text" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">AutomationEdge</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">OCR</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">JavaScript</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Web</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">PowerShell</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">SAP</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de tempo de emissão por DOF</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="77" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de erros cadastrais</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de risco de multas</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Card 2 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="receipt" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">AutomationEdge</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">VBScript</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">PowerShell</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">OCR</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">SAP</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Web</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">JavaScript</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do tempo de processamento</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="80" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de erros</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do risco de inadimplência</span>
+                        <span class="font-bold text-lg text-gray-900">Significativo</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Card 3 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="key" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">AutomationEdge</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Maestro DeskManager</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">VBScript</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">API REST</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">JavaScript</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do tempo de atendimento</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="90" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Otimização do processo</span>
+                        <span class="font-bold text-lg text-gray-900">Significativo</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de intervenção manual</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Card 4 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="file-check-2" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">n8n</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">API REST</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">LLM OpenAI</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Supabase</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Javascript</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do tempo de avaliação</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Aumento da qualidade</span>
+                        <span class="font-bold text-lg text-gray-900">Elevado</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Otimização do trabalho</span>
+                        <span class="font-bold text-lg text-gray-900">Significativa</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Card 5 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="user-plus" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">AutomationEdge</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Senior ERP</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Web</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Computer Vision</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do tempo de cadastro</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="93" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de erros</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução de esquecimentos</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Card 6 -->
+              <div class="bg-white p-8 rounded-xl border border-purple-200 shadow-lg hover:shadow-purple-400/20 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 h-full min-h-[480px]">
+                <div class="flex flex-col flex-grow">
+                  <div class="bg-purple-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-brand-purple">
+                    <i data-lucide="file-badge" class="w-10 h-10"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight font-display">Nome do projeto</h3>
+                  <p class="text-gray-600 mb-8 text-sm leading-relaxed">descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                </div>
+                <div class="mt-4">
+                  <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Tecnologias:</h4>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">AutomationEdge</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">Active Directory</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">API REST</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">ITSM</span>
+                  </div>
+                  <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-semibold text-brand-purple mb-4 text-sm uppercase tracking-wide">Resultados:</h4>
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Redução do tempo de criação</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="94" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Padronização do processo</span>
+                        <span class="font-bold text-lg text-gray-900 counter-animate" data-target="100" data-suffix="%">0%</span>
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Integração com ITSM</span>
+                        <span class="font-bold text-lg text-gray-900">Automática</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section id="processo" class="py-20 md:py-32 bg-white">
+          <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+              <h2 class="text-3xl md:text-4xl font-bold text-gray-900 font-display">Como entrego os projetos para as consultorias</h2>
+              <p class="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">
+                Atuo como parceiro de consultorias, portanto assumo a responsabilidade técnica e documental do projeto de RPA para o cliente final. 
+                Todo o processo é transparente, profissional e com entrega de documentação completa (PDD, SDD, etc). 
+              </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+              
+              <!-- Process Step 1 -->
+              <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-xl rounded-xl p-8 border border-transparent hover:border-purple-100 bg-white">
+                <div class="bg-brand-blue p-4 rounded-2xl shadow-lg shadow-blue-500/30 mb-6 transform -rotate-3 hover:rotate-0 transition-transform duration-300 text-white">
+                  <i data-lucide="search" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Imersão no processo</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                  Participo de reuniões junto à consultoria e ao cliente final para entender os desafios, mapear o processo e identificar oportunidades de automação.
+                </p>
+              </div>
+
+              <!-- Process Step 2 -->
+              <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-xl rounded-xl p-8 border border-transparent hover:border-purple-100 bg-white">
+                <div class="bg-brand-blue p-4 rounded-2xl shadow-lg shadow-blue-500/30 mb-6 transform -rotate-3 hover:rotate-0 transition-transform duration-300 text-white">
+                  <i data-lucide="workflow" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Desenho e Documentação</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                  Elaboro o fluxo To-Be e produzo a documentação do projeto (PDD, SDD, etc), garantindo clareza e alinhamento entre consultoria e cliente.
+                </p>
+              </div>
+
+              <!-- Process Step 3 -->
+              <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-xl rounded-xl p-8 border border-transparent hover:border-purple-100 bg-white">
+                <div class="bg-brand-blue p-4 rounded-2xl shadow-lg shadow-blue-500/30 mb-6 transform -rotate-3 hover:rotate-0 transition-transform duration-300 text-white">
+                  <i data-lucide="bot" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Desenvolvimento e Testes</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                  Desenvolvo o robô seguindo as melhores práticas, realizo testes completos e faço demonstrações para a consultoria e o cliente final.
+                </p>
+              </div>
+
+              <!-- Process Step 4 -->
+              <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-xl rounded-xl p-8 border border-transparent hover:border-purple-100 bg-white">
+                <div class="bg-brand-blue p-4 rounded-2xl shadow-lg shadow-blue-500/30 mb-6 transform -rotate-3 hover:rotate-0 transition-transform duration-300 text-white">
+                  <i data-lucide="rocket" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Implantação e Suporte</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                  Realizo o go-live, entrego toda a documentação final e ofereço suporte pós-implantação, sempre representando a consultoria com profissionalismo.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contato" class="py-20 md:py-32 bg-gray-50">
+          <div class="container mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+              <h2 class="text-3xl md:text-4xl font-bold text-gray-900 font-display">Vamos Trabalhar Juntos?</h2>
+              <p class="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">
+                Se sua consultoria busca um desenvolvedor confiável para projetos de RPA, envie uma mensagem e vamos conversar sobre como posso agregar valor aos seus projetos.
+              </p>
+            </div>
+            
+            <div class="max-w-xl mx-auto scroll-reveal">
+              <form action="#" method="POST" class="space-y-6 bg-white p-8 rounded-xl shadow-lg border border-purple-100">
+                <div>
+                  <label for="name" class="sr-only">Nome</label>
+                  <input type="text" name="name" id="name" autocomplete="name" required class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg px-4 py-3 focus:ring-2 focus:ring-brand-purple focus:border-transparent outline-none transition" placeholder="Seu nome" />
+                </div>
+                <div>
+                  <label for="email" class="sr-only">Email</label>
+                  <input type="email" name="email" id="email" autocomplete="email" required class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg px-4 py-3 focus:ring-2 focus:ring-brand-purple focus:border-transparent outline-none transition" placeholder="Seu e-mail" />
+                </div>
+                <div>
+                  <label for="message" class="sr-only">Mensagem</label>
+                  <textarea name="message" id="message" rows="4" required class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg px-4 py-3 focus:ring-2 focus:ring-brand-purple focus:border-transparent outline-none transition" placeholder="Conte sobre o projeto de RPA da sua consultoria ou como posso ajudar sua equipe a entregar mais valor para seus clientes."></textarea>
+                </div>
+                <div>
+                  <button type="submit" class="w-full bg-brand-pink hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-md">
+                    Enviar Mensagem
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p class="text-gray-400 text-sm">&copy; 2025 SeuNome Aqui. Todos os direitos reservados.</p>
+            <div class="flex space-x-6">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-brand-purple transition-colors">
+                <i data-lucide="linkedin" class="w-6 h-6"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-brand-purple transition-colors">
+                <i data-lucide="github" class="w-6 h-6"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Menu Logic
+      const menuBtn = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      let isMenuOpen = false;
+
+      function toggleMenu() {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.setAttribute('data-lucide', 'x');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      }
+
+      menuBtn.addEventListener('click', toggleMenu);
+      
+      // Close menu when clicking a link
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if(isMenuOpen) toggleMenu();
+        });
+      });
+
+      // Scroll Reveal Logic (Intersection Observer)
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+      // Number Counter Logic
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.getAttribute('data-target'));
+            const suffix = el.getAttribute('data-suffix') || '';
+            
+            if(isNaN(target)) return;
+
+            let start = 0;
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+              start += increment;
+              if (start >= target) {
+                el.innerText = target + suffix;
+                clearInterval(timer);
+              } else {
+                el.innerText = Math.ceil(start) + suffix;
+              }
+            }, 16);
+            
+            // Stop observing after animation starts
+            counterObserver.unobserve(el);
+          }
+        });
+      });
+      document.querySelectorAll('.counter-animate').forEach(el => counterObserver.observe(el));
+
+      //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+  </body>
+</html>

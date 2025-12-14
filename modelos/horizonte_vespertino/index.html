@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeuNome Aqui | Área Profissional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter e Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilo base para a fonte e tema escuro */
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+
+        /* Efeito de gradiente sutil no fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 20%, rgba(0, 217, 255, 0.05), transparent 30%),
+                        radial-gradient(circle at 80% 90%, rgba(139, 92, 246, 0.05), transparent 35%);
+        }
+
+        /* Estilos para a animação de entrada dos elementos */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Canvas para animação de fundo da seção 'Herói' */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Garante que o conteúdo do herói fique sobre o canvas */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            display: flex;
+            justify-content: center;
+        }
+
+        @media screen and (max-width: 600px) {
+            .hero-btn {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-btn button {
+                width: 70%;                   
+            }
+        }
+
+        .counter {
+            display: inline-block;
+            min-width: 3.5ch;
+            text-align: right;
+        }
+
+        /* Estilo para header */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(51, 51, 51, 0.3);
+        }
+
+        header a {
+            color: #e5e5e5;
+        }
+
+        header a.logo span {
+            color: #FF6B35;
+        }
+
+        header nav a:hover {
+            color: #FF6B35;
+        }
+
+        header .btn-contact {
+            background-color: #00D9FF;
+            color: #0a0a0a;
+        }
+
+        header .btn-contact:hover {
+            background-color: #00c0e0;
+        }
+
+        /* Estilos para seções */
+        section {
+            background-color: #0a0a0a;
+        }
+
+        section#sobre {
+            background: linear-gradient(to bottom, #0a0a0a, rgba(26, 26, 26, 0.3));
+        }
+
+        section#projetos {
+            background-color: #0a0a0a;
+        }
+
+        section#processo {
+            background: linear-gradient(to bottom, rgba(26, 26, 26, 0.3), #0a0a0a);
+        }
+
+        section#contato {
+            background-color: #0a0a0a;
+        }
+
+        /* Estilos para cards de projetos */
+        .project-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: #FF6B35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+        }
+
+        .project-card p {
+            color: #b0b0b0;
+        }
+
+        .tech-tag {
+            background-color: #2a2a2a;
+            color: #00D9FF;
+            border: 1px solid #404040;
+        }
+
+        .tech-tag:hover {
+            border-color: #FF6B35;
+            color: #FF6B35;
+        }
+
+        /* Estilos para seção de processo */
+        .process-step {
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            border-color: #FF6B35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+            transform: scale(1.05);
+        }
+
+        .process-step h3 {
+            color: #FF6B35;
+        }
+
+        .process-step-icon {
+            background: linear-gradient(135deg, #FF6B35, #00D9FF);
+            color: white;
+        }
+
+        .process-step-number {
+            background-color: #FF6B35;
+            color: white;
+        }
+
+        /* Estilos para formulário */
+        input, textarea {
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            color: #e5e5e5;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #808080;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #8B5CF6, #00D9FF);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Estilos para footer */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid #333333;
+        }
+
+        footer a:hover {
+            color: #FF6B35;
+        }
+
+        /* Botões do hero */
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #8B5CF6, #00D9FF);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero-primary:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        .btn-hero-secondary {
+            background-color: #00D9FF;
+            color: #0a0a0a;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero-secondary:hover {
+            background-color: #00c0e0;
+            transform: scale(1.05);
+        }
+
+        /* Competências */
+        .skill-badge {
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            color: #e5e5e5;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: #FF6B35;
+            color: #FF6B35;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        /* Menu mobile */
+        #mobile-menu {
+            background-color: #1a1a1a;
+        }
+
+        #mobile-menu a {
+            color: #e5e5e5;
+        }
+
+        #mobile-menu a:hover {
+            background-color: #2a2a2a;
+            color: #FF6B35;
+        }
+
+        /* Resultado quantificável */
+        .result-value {
+            color: #FF6B35;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+</head>
+<body class="antialiased">
+    <!-- React Root (If needed) -->
+    <div id="root"></div>
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold flex items-center h-12 logo">SeuNome<span>Aqui</span></a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium h-12">
+                <a href="#sobre" class="transition-colors duration-300">Sobre</a>
+                <a href="#projetos" class="transition-colors duration-300">Projetos</a>
+                <a href="#processo" class="transition-colors duration-300">Meu Processo</a>
+                <a href="#contato" class="btn-contact font-bold py-2 px-4 rounded-lg transition-colors duration-300 ml-2">Contato</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#sobre" class="block text-center py-3 px-4 text-sm">Sobre</a>
+            <a href="#projetos" class="block text-center py-3 px-4 text-sm">Projetos</a>
+            <a href="#processo" class="block text-center py-3 px-4 text-sm">Meu Processo</a>
+            <a href="#contato" class="block text-center py-3 px-4 text-sm">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERÓI - APRESENTAÇÃO INICIAL -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden pt-20">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content container mx-auto px-6">
+                <h1 id="headline-anim" class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 max-w-4xl mx-auto">
+                    Especialista em RPA com <span style="color:#FF6B35">[Ferramenta]</span>
+                </h1>
+                <p id="headline-below" class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                    Sou especialista em RPA com <strong>[Ferramenta]</strong>, mas seja qual for a tecnologia, minha prioridade é Minha prioridade é [sua proposta de valor, missão etc]. Aqui, haverá comentários sobre seus diferenciais e o que direciona seu trabalho.
+                </p>
+                <div class="hero-btn flex flex-col md:flex-row justify-center items-center gap-6">
+                    <button onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})" class="btn-hero-primary font-bold py-3 px-8 rounded-lg text-lg">
+                        Me conheça
+                    </button>        
+                    <button onclick="document.getElementById('projetos').scrollIntoView({behavior:'smooth'})" class="btn-hero-secondary font-bold py-3 px-8 rounded-lg text-lg">
+                        Meus Projetos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-12">Sobre mim</h2>
+                    <div class="space-y-6 mb-12">
+                        <p class="text-lg text-gray-400 leading-relaxed scroll-reveal">
+                            Olá! Sou o [SeuNome], especialista em RPA com foco em [foco do seu trabalho]. Minha trajetória começou em [ano] como aprendiz de TI e evoluiu até [ponto que sua carreira alcançou]. Foi nessa jornada que entendi: <strong class="text-white">[alguma percepção que você desenvolveu e que passou a orientar sua atuação desde então]</strong> — e foi justamente isso que [efeito de ser guiado por esta percepção]. Tenho sólida experiência com ferramentas como <strong class="text-white">[Ferramenta]</strong> e <strong class="text-white">[Ferramenta]</strong>, além de flexibilidade para desenvolver scripts em diversas linguagens como <strong class="text-white">[Ferramenta]</strong>, <strong class="text-white">[Ferramenta]</strong>, <strong class="text-white">[Ferramenta]</strong>, <strong class="text-white">[Ferramenta]</strong> e outros. Não importa a ferramenta, meu foco é entregar [descrição do que você entrega].
+                        </p>
+
+                        <p class="text-lg text-gray-400 leading-relaxed scroll-reveal">
+                            Já participei em diversos projetos em áreas como [áreas em que você já atuou] — experiências que me deram uma visão ampla de como a automação pode ser um diferencial competitivo em qualquer negócio. Hoje, atuo como <strong class="text-white">[modelo de trabalho/relação empregatícia]</strong> [posição ocupada junto às empresas], entregando [principal tipo de entrega] para [tipo(s) de cliente(s)].
+                        </p>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-8 scroll-reveal">Principais competências e ferramentas</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 scroll-reveal">
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">Serviço</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">Serviço</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Integração]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                        <span class="skill-badge text-sm font-medium px-4 py-3 rounded-lg text-center">[Ferramenta]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS -->
+        <section id="projetos" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto mb-16 scroll-reveal text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Projetos em destaque</h2>
+                    <p class="text-lg text-gray-400">
+                        Cases de sucesso de automações desenvolvidas por mim que causaram impacto real no negócio dos clientes.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto 1 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de tempo de emissão por DOF</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="77">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros cadastrais</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de risco de multas</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 2 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do tempo de processamento</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="80">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do risco de inadimplência</span>
+                                    <span class="font-bold text-lg text-white">Significativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do tempo de atendimento</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="90">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Otimização do processo</span>
+                                    <span class="font-bold text-lg text-white">Significativo</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de intervenção manual</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 4 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do tempo de avaliação</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Aumento da qualidade</span>
+                                    <span class="font-bold text-lg text-white">Elevado</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Otimização do trabalho</span>
+                                    <span class="font-bold text-lg text-white">Significativa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 5 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do tempo de cadastro</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="93">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de esquecimentos</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 6 -->
+                    <div class="project-card p-8 rounded-xl flex flex-col justify-between scroll-reveal h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-orange-500 mb-4 w-full text-sm">Tecnologias e ferramentas:</h4>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                            <span class="tech-tag text-xs font-medium px-3 py-1 rounded-full">[Ferramenta]</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-700 pt-4">
+                            <h4 class="font-semibold text-orange-500 mb-4 text-sm">Resultados quantificáveis:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução do tempo de criação</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="94">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Padronização do processo</span>
+                                    <span class="font-bold text-lg result-value counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Integração com ITSM</span>
+                                    <span class="font-bold text-lg text-white">Automática</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SEÇÃO MEU PROCESSO -->
+        <section id="processo" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center mb-16 scroll-reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Como entrego os projetos para as consultorias</h2>
+                    <p class="text-lg text-gray-400">
+                        Atuo como parceiro de consultorias, portanto assumo a responsabilidade técnica e documental do projeto de RPA para o cliente final. Todo o processo é transparente, profissional e com entrega de documentação completa (PDD, SDD, etc).
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Passo 1 -->
+                    <div class="process-step flex flex-col items-center text-center scroll-reveal p-6 rounded-xl relative">
+                        <div class="process-step-icon p-4 rounded-full mb-4 w-16 h-16 flex items-center justify-center">
+                            <i data-lucide="lightbulb" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Imersão no processo</h3>
+                        <p class="text-gray-400 text-sm">
+                            Participo de reuniões junto à consultoria e ao cliente final para entender os desafios, mapear o processo e identificar oportunidades de automação.
+                        </p>
+                        <div class="process-step-number absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">1</div>
+                    </div>
+                    <!-- Passo 2 -->
+                    <div class="process-step flex flex-col items-center text-center scroll-reveal p-6 rounded-xl relative">
+                        <div class="process-step-icon p-4 rounded-full mb-4 w-16 h-16 flex items-center justify-center">
+                            <i data-lucide="pencil" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Desenho e Documentação</h3>
+                        <p class="text-gray-400 text-sm">
+                            Elaboro o fluxo To-Be e produzo a documentação do projeto (PDD, SDD, etc), garantindo clareza e alinhamento entre consultoria e cliente.
+                        </p>
+                        <div class="process-step-number absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">2</div>
+                    </div>
+                    <!-- Passo 3 -->
+                    <div class="process-step flex flex-col items-center text-center scroll-reveal p-6 rounded-xl relative">
+                        <div class="process-step-icon p-4 rounded-full mb-4 w-16 h-16 flex items-center justify-center">
+                            <i data-lucide="code" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Desenvolvimento e Testes</h3>
+                        <p class="text-gray-400 text-sm">
+                            Desenvolvo o robô seguindo as melhores práticas, realizo testes completos e faço demonstrações para a consultoria e o cliente final.
+                        </p>
+                        <div class="process-step-number absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">3</div>
+                    </div>
+                    <!-- Passo 4 -->
+                    <div class="process-step flex flex-col items-center text-center scroll-reveal p-6 rounded-xl relative">
+                        <div class="process-step-icon p-4 rounded-full mb-4 w-16 h-16 flex items-center justify-center">
+                            <i data-lucide="rocket" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Implantação e Suporte</h3>
+                        <p class="text-gray-400 text-sm">
+                            Realizo o go-live, entrego toda a documentação final e ofereço suporte pós-implantação, sempre representando a consultoria com profissionalismo.
+                        </p>
+                        <div class="process-step-number absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONTATO -->
+        <section id="contato" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Vamos Trabalhar Juntos?</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        Se sua consultoria busca um desenvolvedor confiável para projetos de RPA, envie uma mensagem e vamos conversar sobre como posso agregar valor aos seus projetos.
+                    </p>
+                </div>
+                <div class="max-w-xl mx-auto scroll-reveal">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="sr-only">Nome</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="w-full rounded-lg px-6 py-3 focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 transition" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="w-full rounded-lg px-6 py-3 focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 transition" placeholder="Seu e-mail">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Mensagem</label>
+                            <textarea name="message" id="message" rows="5" required class="w-full rounded-lg px-6 py-3 focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 transition" placeholder="Conte sobre o projeto de RPA da sua consultoria ou como posso ajudar sua equipe a entregar mais valor para seus clientes."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-submit w-full font-bold py-3 px-8 rounded-lg text-lg">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-gray-400 text-sm">&copy; 2025 SeuNome Aqui. Todos os direitos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="mailto:contato@example.com" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Substituir os ícones do Lucide
+        lucide.createIcons();
+
+        // Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Animação de entrada ao rolar a página
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animação de contagem dos números
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '%';
+            let current = 0;
+
+            const updateCount = () => {
+                const increment = Math.ceil(target / speed);
+                if (current < target) {
+                    current += increment;
+                    if (current > target) current = target;
+                    counter.innerText = prefix + current + suffix;
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = prefix + target + suffix;
+                }
+            };
+            updateCount();
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.8 });
+
+        counters.forEach(counter => {
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '%';
+            counter.innerText = prefix + '0' + suffix;
+            counterObserver.observe(counter);
+        });
+
+        // Animação de partículas no fundo do Herói
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                const colors = ['#00D9FF', '#FF6B35', '#10B981', '#8B5CF6'];
+                let color = colors[Math.floor(Math.random() * colors.length)];
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect(){
+            let opacityValue = 1;
+            for(let a = 0; a < particlesArray.length; a++){
+                for(let b = a; b < particlesArray.length; b++){
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width/7) * (canvas.height/7)){
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(0, 217, 255, ${opacityValue * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+        
+        init();
+        animate();
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>

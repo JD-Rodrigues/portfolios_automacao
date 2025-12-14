@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeuNome Aqui | Especialista RPA</title>
+    
+    <!-- Google Fonts: Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        graphite: '#0f172a',
+                        charcoal: '#1e293b',
+                        gold: {
+                            400: '#d4af37',
+                            500: '#b5952f',
+                        },
+                        champagne: '#f5e6c8',
+                        softgray: '#e2e8f0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37; 
+        }
+
+        /* Animation Classes */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Chat Animations */
+        #chat-window {
+            transition: all 0.3s ease-in-out;
+            transform-origin: bottom right;
+        }
+        #chat-window.hidden-chat {
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #chat-window.visible-chat {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #chat-button {
+            transition: all 0.3s ease-in-out;
+        }
+        #chat-button.hidden-btn {
+            transform: scale(0);
+            opacity: 0;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-intersection-observer": "https://esm.sh/react-intersection-observer@^10.0.0"
+  }
+}
+</script>
+</head>
+<body class="antialiased font-sans selection:bg-gold-400 selection:text-charcoal relative">
+
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 bg-transparent">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl font-bold text-white flex items-center">
+                SeuNome<span class="text-gold-400 ml-1">.RPA</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#sobre" class="text-gray-300 hover:text-gold-400 transition-colors duration-300">Sobre</a>
+                <a href="#projetos" class="text-gray-300 hover:text-gold-400 transition-colors duration-300">Projetos</a>
+                <a href="#processo" class="text-gray-300 hover:text-gold-400 transition-colors duration-300">Meu Processo</a>
+                <a href="#contato" class="bg-gold-400 hover:bg-gold-500 text-charcoal font-bold py-2 px-6 rounded transition-colors duration-300 ml-2">Contato</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-gold-400 transition-colors">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-charcoal absolute w-full transition-all duration-300 ease-in-out max-h-0 opacity-0 overflow-hidden">
+            <div class="flex flex-col p-4 space-y-4">
+                <a href="#sobre" class="mobile-link block text-center py-2 text-gray-300 hover:text-gold-400 hover:bg-white/5 rounded transition-colors">Sobre</a>
+                <a href="#projetos" class="mobile-link block text-center py-2 text-gray-300 hover:text-gold-400 hover:bg-white/5 rounded transition-colors">Projetos</a>
+                <a href="#processo" class="mobile-link block text-center py-2 text-gray-300 hover:text-gold-400 hover:bg-white/5 rounded transition-colors">Meu Processo</a>
+                <a href="#contato" class="mobile-link block text-center py-2 bg-gold-400 text-charcoal font-bold rounded">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+            <canvas id="hero-canvas" class="absolute top-0 left-0 w-full h-full z-0 opacity-40 pointer-events-none"></canvas>
+            <div class="relative z-10 container mx-auto px-6">
+                <div class="animate-fade-in-up">
+                    <h1 class="font-serif text-3xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 max-w-4xl mx-auto">
+                        Especialista em RPA com <span class="text-gold-400">Excelência</span>
+                    </h1>
+                    <p class="font-sans text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        Sou especialista em RPA com <strong>AutomationEdge</strong> e <strong>Python</strong>.
+                        Minha prioridade é transformar processos manuais em ativos estratégicos, garantindo eficiência,
+                        compliance e redução de custos operacionais.
+                    </p>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                        <a href="#sobre" class="w-full md:w-auto bg-charcoal border border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-charcoal font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105">
+                            Me conheça
+                        </a>
+                        <a href="#projetos" class="w-full md:w-auto bg-gold-400 hover:bg-gold-500 text-charcoal font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-gold-400/50">
+                            Ver Projetos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="sobre" class="py-20 md:py-32 bg-charcoal/30">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-5 gap-12 items-center reveal-on-scroll">
+                    <div class="md:col-span-2">
+                        <div class="relative group">
+                             <div class="absolute -inset-1 bg-gradient-to-r from-gold-400 to-yellow-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                            <img 
+                                src="https://picsum.photos/400/500?grayscale" 
+                                alt="Foto profissional" 
+                                class="relative rounded-xl shadow-2xl mx-auto w-full object-cover border border-charcoal"
+                            />
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 text-gray-300">
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-6">
+                            Sobre <span class="text-gold-400">Mim</span>
+                        </h2>
+                        <div class="space-y-6 text-lg leading-relaxed">
+                            <p>
+                                Olá! Sou especialista em RPA com foco em <strong>transformação digital estratégica</strong>.
+                                Minha trajetória começou na TI tradicional e evoluiu para a hiperautomação. Entendi cedo que 
+                                <strong> automação não é apenas sobre código, é sobre negócios</strong>.
+                            </p>
+                            <p>
+                                Tenho sólida experiência com ferramentas como <strong class="text-gold-400">AutomationEdge</strong> e 
+                                <strong class="text-gold-400"> Python</strong>, além de flexibilidade para integrar sistemas complexos (SAP, Salesforce, AD).
+                                Não importa a ferramenta, meu foco é entregar ROI claro e processos à prova de falhas.
+                            </p>
+                            <p>
+                                Já participei em diversos projetos em áreas como Finanças, RH e Supply Chain.
+                                Hoje, atuo como Consultor Sênior, entregando soluções end-to-end para grandes empresas.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h3 class="font-serif text-xl font-bold text-white mb-4">Competências e Ferramentas</h3>
+                            <div class="flex flex-wrap gap-3" id="skills-container">
+                                <!-- Skills injected via JS or hardcoded -->
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">AutomationEdge</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">Python</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">UiPath</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">Power Automate</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">Consultoria</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">Gestão de Projetos</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">API REST</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">SQL</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">Documentação Técnica</span>
+                                <span class="bg-charcoal border border-gray-700 text-gold-400 text-sm font-medium px-4 py-2 rounded-full hover:border-gold-400 transition-colors">BPMN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projetos" class="py-20 md:py-32 bg-graphite relative">
+            <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:20px_20px]"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
+                        Projetos em <span class="text-gold-400">Destaque</span>
+                    </h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto text-lg">
+                        Cases de sucesso onde a automação gerou impacto real e mensurável.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="file-text" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Automação Fiscal</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Automatização completa do processo de emissão de notas fiscais e validação tributária para grande varejista.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">AutomationEdge</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">OCR</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">JavaScript</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Web</span>
+                                    <span class="text-gray-500 text-xs px-2 py-1">+ 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Redução de tempo</span><span class="font-bold text-white text-lg font-mono">77<span class="text-gold-400 text-sm">%</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Redução de erros</span><span class="font-bold text-white text-lg font-mono">100<span class="text-gold-400 text-sm">%</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Risco de multas</span><span class="font-bold text-white text-lg font-mono">0<span class="text-gold-400 text-sm">%</span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="receipt" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Conciliação Financeira</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Robô para conciliação bancária automática, cruzando dados de extratos PDF com lançamentos no ERP.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">AutomationEdge</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">VBScript</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">PowerShell</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">OCR</span>
+                                    <span class="text-gray-500 text-xs px-2 py-1">+ 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Tempo de processamento</span><span class="font-bold text-white text-lg font-mono">80<span class="text-gold-400 text-sm">% off</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Precisão dos dados</span><span class="font-bold text-white text-lg font-mono">100<span class="text-gold-400 text-sm">%</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Inadimplência</span><span class="font-bold text-white text-lg font-mono">Reduzida</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="key" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Gestão de Acessos</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Automação do onboarding e offboarding de colaboradores, gerenciando acessos no AD e sistemas legados.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">AutomationEdge</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Maestro</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">VBScript</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">API REST</span>
+                                    <span class="text-gray-500 text-xs px-2 py-1">+ 1</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Tempo de atendimento</span><span class="font-bold text-white text-lg font-mono">90<span class="text-gold-400 text-sm">% menor</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Otimização</span><span class="font-bold text-white text-lg font-mono">Total</span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Intervenção manual</span><span class="font-bold text-white text-lg font-mono">0<span class="text-gold-400 text-sm">%</span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="file-check" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Análise de Contratos</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Uso de IA Generativa para ler, interpretar e extrair cláusulas de risco em contratos jurídicos.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">n8n</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">API REST</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">LLM OpenAI</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Supabase</span>
+                                    <span class="text-gray-500 text-xs px-2 py-1">+ 1</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Tempo de avaliação</span><span class="font-bold text-white text-lg font-mono">95<span class="text-gold-400 text-sm">% menor</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Qualidade</span><span class="font-bold text-white text-lg font-mono">Elevada</span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Workload jurídico</span><span class="font-bold text-white text-lg font-mono">-40h/mês</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="user-plus" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Cadastro de Clientes</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Bot que recebe dados via formulário, valida na Receita Federal e cadastra no ERP Senior.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">AutomationEdge</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Senior ERP</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Web</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Computer Vision</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Tempo de cadastro</span><span class="font-bold text-white text-lg font-mono">93<span class="text-gold-400 text-sm">% menor</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Erros de input</span><span class="font-bold text-white text-lg font-mono">0<span class="text-gold-400 text-sm">%</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Backlog</span><span class="font-bold text-white text-lg font-mono">Zerado</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="reveal-on-scroll bg-charcoal border border-gray-700 hover:border-gold-400 p-8 rounded-xl shadow-lg flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl h-full">
+                        <div class="flex flex-col flex-grow">
+                            <div class="bg-graphite w-16 h-16 rounded-full flex items-center justify-center mb-6 border border-gray-700">
+                                <i data-lucide="id-card" class="w-8 h-8 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-4 leading-tight">Reset de Senhas</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed flex-grow">Portal self-service integrado ao AD para reset de senhas, reduzindo chamados no Help Desk.</p>
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-3">Tech Stack</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">AutomationEdge</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">Active Directory</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">API REST</span>
+                                    <span class="bg-graphite text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">ITSM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-6 mt-2">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider mb-4">Resultados</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Tempo de resolução</span><span class="font-bold text-white text-lg font-mono">94<span class="text-gold-400 text-sm">% menor</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Padronização</span><span class="font-bold text-white text-lg font-mono">100<span class="text-gold-400 text-sm">%</span></span></div>
+                                <div class="flex justify-between items-center group"><span class="text-sm text-gray-400 group-hover:text-white transition-colors">Chamados N1</span><span class="font-bold text-white text-lg font-mono">-40<span class="text-gold-400 text-sm">%</span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="processo" class="py-20 md:py-32 bg-charcoal/30">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">
+                        Metodologia de <span class="text-gold-400">Entrega</span>
+                    </h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Atuo com responsabilidade técnica e documental. Transparência do início ao fim.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="reveal-on-scroll flex flex-col items-center text-center p-6 rounded-xl border border-transparent hover:border-gold-400/30 hover:bg-white/5 transition-all duration-500 transform">
+                        <div class="bg-graphite p-5 rounded-full border-2 border-gold-400 mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                            <i data-lucide="search" class="w-8 h-8 text-gold-400"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Imersão no Processo</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Reuniões detalhadas para mapear o fluxo atual (As-Is) e identificar gargalos.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="reveal-on-scroll flex flex-col items-center text-center p-6 rounded-xl border border-transparent hover:border-gold-400/30 hover:bg-white/5 transition-all duration-500 transform">
+                        <div class="bg-graphite p-5 rounded-full border-2 border-gold-400 mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                            <i data-lucide="workflow" class="w-8 h-8 text-gold-400"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Desenho e Documentação</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Elaboração do fluxo To-Be, PDD e SDD com total transparência.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="reveal-on-scroll flex flex-col items-center text-center p-6 rounded-xl border border-transparent hover:border-gold-400/30 hover:bg-white/5 transition-all duration-500 transform">
+                        <div class="bg-graphite p-5 rounded-full border-2 border-gold-400 mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                            <i data-lucide="bot" class="w-8 h-8 text-gold-400"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Desenvolvimento e Testes</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Codificação seguindo boas práticas, testes unitários e integrados.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="reveal-on-scroll flex flex-col items-center text-center p-6 rounded-xl border border-transparent hover:border-gold-400/30 hover:bg-white/5 transition-all duration-500 transform">
+                        <div class="bg-graphite p-5 rounded-full border-2 border-gold-400 mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                            <i data-lucide="rocket" class="w-8 h-8 text-gold-400"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Implantação e Suporte</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Go-live assistido, hypercare e sustentação do robô em produção.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contato" class="py-20 md:py-32 bg-graphite relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-900/10 rounded-full blur-3xl"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">
+                        Vamos Trabalhar <span class="text-gold-400">Juntos?</span>
+                    </h2>
+                    <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
+                        Se busca um parceiro sênior para seus projetos de RPA, envie uma mensagem.
+                    </p>
+                </div>
+
+                <div class="reveal-on-scroll max-w-xl mx-auto bg-charcoal p-8 md:p-10 rounded-2xl border border-gray-700 shadow-2xl transition-all duration-700">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label htmlFor="name" class="block text-sm font-medium text-gold-400 mb-1">Nome</label>
+                            <input type="text" name="name" id="name" required class="w-full bg-graphite border border-gray-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition duration-200" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label htmlFor="email" class="block text-sm font-medium text-gold-400 mb-1">E-mail Corporativo</label>
+                            <input type="email" name="email" id="email" required class="w-full bg-graphite border border-gray-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition duration-200" placeholder="nome@empresa.com">
+                        </div>
+                        <div>
+                            <label htmlFor="message" class="block text-sm font-medium text-gold-400 mb-1">Mensagem</label>
+                            <textarea name="message" id="message" rows="4" required class="w-full bg-graphite border border-gray-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition duration-200" placeholder="Conte sobre o desafio de automação..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold-400 hover:bg-gold-500 text-charcoal font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-[1.02] shadow-lg">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-lg font-bold text-white">SeuNome</span>
+                    <p class="text-gray-500 text-sm mt-1">&copy; 2025 Todos os direitos reservados.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gold-400 transition-colors transform hover:scale-110">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gold-400 transition-colors transform hover:scale-110">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chat Components -->
+    <!-- Floating Button -->
+    <!-- <button id="chat-button" class="fixed bottom-6 right-6 z-40 bg-gold-400 hover:bg-gold-500 text-charcoal p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110" aria-label="Chat com IA">
+        <i data-lucide="message-square" class="w-8 h-8"></i>
+    </button> -->
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="hidden-chat fixed bottom-6 right-6 z-50 w-full md:w-[400px] h-[500px] bg-charcoal border border-gray-700 rounded-2xl shadow-2xl flex flex-col">
+        <!-- Header -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-700 bg-graphite/50 rounded-t-2xl backdrop-blur-sm">
+            <div class="flex items-center gap-3">
+                <div class="bg-gold-400 p-2 rounded-lg">
+                    <i data-lucide="bot" class="w-5 h-5 text-charcoal"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-sm">Consultor Virtual</h3>
+                    <p class="text-xs text-gold-400 flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i>
+                        Powered by Gemini 3 Pro
+                    </p>
+                </div>
+            </div>
+            <button id="close-chat" class="text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
+            <!-- Initial Message -->
+            <div class="flex justify-start">
+                <div class="max-w-[85%] p-3 rounded-2xl text-sm leading-relaxed bg-graphite border border-gray-700 text-gray-200 rounded-tl-none">
+                    Olá. Sou a IA assistente do especialista. Como posso ajudar com dúvidas sobre RPA e consultoria?
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 border-t border-gray-700 bg-graphite/30 rounded-b-2xl">
+            <div class="flex gap-2">
+                <input
+                    type="text"
+                    id="chat-input"
+                    placeholder="Pergunte sobre meus serviços..."
+                    class="flex-1 bg-charcoal border border-gray-600 text-white rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-gold-400 transition-colors placeholder-gray-500"
+                />
+                <button 
+                    id="send-btn"
+                    class="bg-gold-400 hover:bg-gold-500 disabled:opacity-50 disabled:cursor-not-allowed text-charcoal p-2 rounded-xl transition-colors"
+                >
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="text-[10px] text-gray-500 mt-2 text-center">
+                IA pode cometer erros. Verifique informações importantes.
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script type="module">
+        import { GoogleGenAI } from "https://esm.sh/@google/genai@^1.33.0";
+
+        // --- System Constants ---
+        const SYSTEM_INSTRUCTION = `
+Você é o assistente virtual de um especialista sênior em RPA (Robotic Process Automation). 
+O nome do especialista é "SeuNome". 
+Seu objetivo é agir como um consultor pré-vendas, explicando como a automação pode beneficiar o negócio do usuário.
+Use um tom profissional, sofisticado e executivo (estilo consultoria Premium).
+Baseie-se nas seguintes informações sobre o especialista:
+- Especialista em AutomationEdge, n8n, Python, VBScript.
+- Foco em consultoria para empresas, serviços high-ticket.
+- Valoriza documentação (PDD, SDD) e processos estruturados.
+- Projetos realizados incluem: Automação fiscal, conciliação bancária, gestão de acessos, análise de contratos com IA.
+- Diferencial: Não entrega apenas código, entrega solução de negócio robusta e documentada.
+Se lhe perguntarem sobre preços, diga que depende da complexidade do projeto e sugira entrar em contato pelo formulário.
+Responda de forma concisa e persuasiva.
+`;
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Navbar Scroll Logic ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-graphite/95', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+            } else {
+                navbar.classList.remove('bg-graphite/95', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // --- Mobile Menu Logic ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('max-h-0', 'opacity-0', 'overflow-hidden');
+                mobileMenu.classList.add('max-h-96', 'opacity-100');
+            } else {
+                mobileMenu.classList.add('max-h-0', 'opacity-0', 'overflow-hidden');
+                mobileMenu.classList.remove('max-h-96', 'opacity-100');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('max-h-0', 'opacity-0', 'overflow-hidden');
+                mobileMenu.classList.remove('max-h-96', 'opacity-100');
+            });
+        });
+
+        // --- Canvas Animation Logic (Vanilla Port) ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((window.innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((window.innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                let color = 'rgba(212, 175, 55, 0.6)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                        + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connectParticles();
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // --- Intersection Observer for Animations ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // // --- AI Chat Logic ---
+        // const chatButton = document.getElementById('chat-button');
+        // const chatWindow = document.getElementById('chat-window');
+        // const closeChatBtn = document.getElementById('close-chat');
+        // const chatInput = document.getElementById('chat-input');
+        // const sendBtn = document.getElementById('send-btn');
+        // const messagesContainer = document.getElementById('chat-messages');
+
+        // // Gemini Setup
+        // const apiKey = process.env.API_KEY;
+        // const ai = new GoogleGenAI({ apiKey });
+
+        // chatButton.addEventListener('click', () => {
+        //     chatWindow.classList.remove('hidden-chat');
+        //     chatWindow.classList.add('visible-chat');
+        //     chatButton.classList.add('hidden-btn');
+        // });
+
+        // closeChatBtn.addEventListener('click', () => {
+        //     chatWindow.classList.remove('visible-chat');
+        //     chatWindow.classList.add('hidden-chat');
+        //     chatButton.classList.remove('hidden-btn');
+        // });
+
+        // function appendMessage(text, role) {
+        //     const wrapperDiv = document.createElement('div');
+        //     wrapperDiv.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+            
+        //     const messageDiv = document.createElement('div');
+        //     messageDiv.className = `max-w-[85%] p-3 rounded-2xl text-sm leading-relaxed ${
+        //         role === 'user' 
+        //             ? 'bg-gold-400 text-charcoal font-medium rounded-tr-none' 
+        //             : 'bg-graphite border border-gray-700 text-gray-200 rounded-tl-none'
+        //     }`;
+        //     messageDiv.textContent = text;
+            
+        //     wrapperDiv.appendChild(messageDiv);
+        //     messagesContainer.appendChild(wrapperDiv);
+        //     messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        // }
+
+        // function appendLoading() {
+        //     const wrapperDiv = document.createElement('div');
+        //     wrapperDiv.id = 'loading-indicator';
+        //     wrapperDiv.className = 'flex justify-start';
+        //     wrapperDiv.innerHTML = `
+        //         <div class="bg-graphite border border-gray-700 text-gray-400 p-3 rounded-2xl rounded-tl-none flex items-center gap-2 text-sm">
+        //             <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-gold-400"></i>
+        //             Pensando profundamente...
+        //         </div>
+        //     `;
+        //     messagesContainer.appendChild(wrapperDiv);
+        //     lucide.createIcons(); // Refresh icons for the new loader
+        //     messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        // }
+
+        // function removeLoading() {
+        //     const loader = document.getElementById('loading-indicator');
+        //     if (loader) loader.remove();
+        // }
+
+        // async function handleSendMessage() {
+        //     const text = chatInput.value.trim();
+        //     if (!text) return;
+
+        //     // User Message
+        //     appendMessage(text, 'user');
+        //     chatInput.value = '';
+            
+        //     // Loading State
+        //     appendLoading();
+
+        //     try {
+        //         const response = await ai.models.generateContent({
+        //             model: 'gemini-3-pro-preview',
+        //             contents: [
+        //                 { role: 'user', parts: [{ text: text }] }
+        //             ],
+        //             config: {
+        //                 systemInstruction: SYSTEM_INSTRUCTION,
+        //                 thinkingConfig: {
+        //                     thinkingBudget: 32768
+        //                 },
+        //             }
+        //         });
+
+        //         removeLoading();
+        //         const aiText = response.text;
+        //         appendMessage(aiText, 'model');
+
+        //     } catch (error) {
+        //         console.error("Error communicating with Gemini:", error);
+        //         removeLoading();
+        //         appendMessage("Desculpe, estou processando muitas requisições no momento. Por favor, tente novamente em alguns instantes.", 'model');
+        //     }
+        // }
+
+        // sendBtn.addEventListener('click', handleSendMessage);
+        // chatInput.addEventListener('keypress', (e) => {
+        //     if (e.key === 'Enter') handleSendMessage();
+        // });
+
+        //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+
+    </script>
+</body>
+</html>

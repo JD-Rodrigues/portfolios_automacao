@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeuNome Aqui | Área Profissional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#000000',
+                        slate: {
+                            900: '#1e293b', // Cinza azulado
+                            800: '#0f172a',
+                        },
+                        cyan: {
+                            300: '#7df9ff',
+                            400: '#00f7ff', // Neon turquesa
+                            500: '#00cfe6',
+                        },
+                        purple: {
+                            400: '#bd00ff', // Neon roxo
+                            900: '#4c0066',
+                        },
+                        pink: {
+                            400: '#ff2cdf', // Detalhes rosa neon
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    },
+                    dropShadow: {
+                        neon: '0 0 5px rgba(0, 247, 255, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Inter & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilo base para a fonte e tema escuro */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e5e7eb;
+        }
+
+        /* Estilos para a animação de entrada dos elementos */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Canvas para animação de fundo da seção 'Herói' */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* Garante que o conteúdo do herói fique sobre o canvas */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            display: flex;
+            justify-content: center;
+        }
+
+        @media screen and (max-width: 600px) {
+                .hero-btn {
+                    flex-direction: column;
+                    align-items: center;
+                    
+            }
+            .hero-btn button {
+                    /* box-sizing: border-box;      */
+                    width: 70%;                   
+            }
+        }
+
+        .counter {
+            display: inline-block;
+            min-width: 3.5ch; /* Espaço para até 100% */
+            text-align: right;
+        }
+        #processo .grid > div {
+            border: none;
+        }
+        /* Custom scrollbar for cyberpunk feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border: 1px solid #00f7ff;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f7ff;
+        }
+    </style>
+</head>
+<body class="antialiased bg-black bg-gradient-to-br from-purple-900/20 to-cyan-900/10 min-h-screen">
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header class="bg-black/60 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-cyan-500/10">
+        <div class="container mx-auto px-6 py-2 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold font-orbitron text-white flex items-center h-12">SeuNome<span class="text-cyan-400 drop-shadow-neon">Aqui</span></a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium h-12">
+                <a href="#sobre" class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Sobre</a>
+                <a href="#projetos" class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Projetos</a>
+                <a href="#processo" class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Meu Processo</a>
+                <a href="#contato" class="bg-cyan-400 hover:bg-cyan-300 text-black font-bold py-2 px-4 rounded-none skew-x-[-10deg] transition-all duration-300 ml-2 border border-transparent hover:border-white hover:shadow-[0_0_15px_rgba(0,247,255,0.5)]">
+                    <span class="block skew-x-[10deg]">Contato</span>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-cyan-400">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-cyan-500/30">
+            <a href="#sobre" class="block text-center py-3 px-4 text-sm hover:bg-slate-800 text-gray-300 hover:text-cyan-400">Sobre</a>
+            <a href="#projetos" class="block text-center py-3 px-4 text-sm hover:bg-slate-800 text-gray-300 hover:text-cyan-400">Projetos</a>
+            <a href="#processo" class="block text-center py-3 px-4 text-sm hover:bg-slate-800 text-gray-300 hover:text-cyan-400">Meu Processo</a>
+            <a href="#contato" class="block text-center py-3 px-4 text-sm hover:bg-slate-800 text-gray-300 hover:text-cyan-400">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERÓI - APRESENTAÇÃO INICIAL -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content container mx-auto px-6">
+                <h1 id="headline-anim"
+                    class="text-3xl md:text-6xl lg:text-7xl font-extrabold font-orbitron text-white leading-tight mb-4 max-w-4xl mx-auto drop-shadow-lg">
+                    Especialista em RPA com <span class="text-purple-400 drop-shadow-neon-xl">[Ferramenta]</span>
+                </h1>
+                <p id="headline-below" class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                    Sou especialista em RPA com <strong class="text-cyan-400">[Ferramenta]</strong>, mas seja qual for a tecnologia, minha prioridade é [sua proposta de valor, missão etc]. Aqui, haverá comentários sobre seus diferenciais e o que direciona seu trabalho.
+                </p>
+                <div class="hero-btn flex flex-col md:flex-row justify-center items-center gap-6" >
+                <button onclick="document.getElementById('sobre').scrollIntoView({behavior: 'smooth'})" class="w-auto bg-transparent border border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white font-bold py-2 px-8 rounded-none text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_15px_rgba(189,0,255,0.5)]">
+                    Me conheça
+                </button>        
+                <button onclick="document.getElementById('projetos').scrollIntoView({behavior: 'smooth'})" class="w-auto bg-cyan-400 hover:bg-cyan-300 text-black font-bold py-2 px-8 rounded-none text-lg transition-all duration-300 transform hover:scale-105 shadow-[0_0_10px_rgba(0,247,255,0.4)] hover:shadow-[0_0_20px_rgba(0,247,255,0.6)]">
+                    Meus Projetos
+                </button>
+    
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre" class="py-20 md:py-32 relative">
+            <!-- Decorative element -->
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-purple-900/10 to-transparent pointer-events-none"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2 scroll-reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-xl opacity-30 blur-lg"></div>
+                            <img src="src/perfil.png" alt="Foto profissional" class="relative rounded-xl shadow-2xl mx-auto border border-slate-700"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/1e293b/00f7ff?text=Sua+Foto'">
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 scroll-reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold font-orbitron text-white mb-4 flex items-center gap-3">
+                            <span class="w-2 h-8 bg-cyan-400 block"></span>
+                            Sobre mim
+                        </h2>
+                        <p class="text-gray-400 mb-8">
+                            Olá! Sou o [SeuNome], especialista em RPA com foco em [foco do seu trabalho].
+                            Minha trajetória começou em [ano] como aprendiz de TI e evoluiu até [ponto que sua carreira alcançou]. 
+                            Foi nessa jornada que entendi: <strong class="text-cyan-400">[alguma percepção que você desenvolveu e que passou a orientar sua atuação desde então]</strong> — e foi justamente isso que [efeito de ser guiado por esta percepção].
+                            Tenho sólida experiência com ferramentas como <strong class="text-cyan-400">[Ferramenta]</strong> e 
+                            <strong class="text-cyan-400">[Ferramenta]</strong>, além de flexibilidade para desenvolver scripts em diversas linguagens como
+                            <strong class="text-purple-400">[Ferramenta]</strong>, <strong class="text-purple-400">[Ferramenta]</strong>, 
+                            <strong class="text-purple-400">[Ferramenta]</strong>, <strong class="text-purple-400">[Ferramenta]</strong> e outros.
+                            Não importa a ferramenta, meu foco é entregar [descrição do que você entrega].
+                        </p>
+                        <p class="text-gray-400 mb-8">
+                            Já participei em diversos projetos em áreas como [áreas em que você já atuou] — 
+                            experiências que me deram uma visão ampla de como a automação pode ser um diferencial 
+                            competitivo em qualquer negócio. Hoje, atuo como <strong>[modelo de trabalho/relação empregatícia]</strong> [posição ocupada junto às empresas], 
+                            entregando [principal tipo de entrega] para [tipo(s) de cliente(s)].
+                        </p>
+                        <h3 class="text-xl font-bold font-orbitron text-white mb-4">Principais competências e ferramentas</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-purple-500/30 text-purple-400 text-sm font-medium px-4 py-2 rounded-none hover:border-purple-400 hover:shadow-[0_0_10px_rgba(189,0,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-gray-700 text-gray-300 text-sm font-medium px-4 py-2 rounded-none">Serviço</span>
+                            <span class="bg-slate-900 border border-gray-700 text-gray-300 text-sm font-medium px-4 py-2 rounded-none">Serviço</span>
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-pink-400/30 text-pink-400 text-sm font-medium px-4 py-2 rounded-none hover:border-pink-400 transition-all cursor-default">[Integração]</span>
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                            <span class="bg-slate-900 border border-cyan-500/30 text-cyan-400 text-sm font-medium px-4 py-2 rounded-none hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(0,247,255,0.3)] transition-all cursor-default">[Ferramenta]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS -->
+        <section id="projetos" class="py-20 md:py-32 bg-slate-900/20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold font-orbitron text-white">Projetos em destaque</h2>
+                    <div class="h-1 w-24 bg-gradient-to-r from-cyan-400 to-purple-400 mx-auto mt-4 rounded-full"></div>
+                    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Cases de sucesso de automações desenvolvidas por mim que causaram impacto real no negócio dos clientes.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto 1 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="file-text" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start"> <!-- Tecnologias -->
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">AutomationEdge</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">OCR</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">JavaScript</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Web</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">PowerShell</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">SAP</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de tempo</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="77">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 2 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="receipt" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">AutomationEdge</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">VBScript</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">PowerShell</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">OCR</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">SAP</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Tempo processamento</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="80">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="key" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">AutomationEdge</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Maestro</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">VBScript</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">API REST</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Tempo atendimento</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="90">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Intervenção manual</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 4 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="file-check-2" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">n8n</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">API REST</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">LLM OpenAI</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Supabase</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Tempo avaliação</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Aumento qualidade</span>
+                                    <span class="font-bold text-lg text-white">Elevado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 5 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="user-plus" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">AutomationEdge</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Senior ERP</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Web</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Computer Vision</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Tempo cadastro</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="93">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Redução de erros</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 6 -->
+                    <div class="bg-slate-900 p-8 rounded-none border border-cyan-500/30 flex flex-col justify-between scroll-reveal transition duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(0,247,255,0.2)] hover:border-cyan-400 h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="id-card-lanyard" class="w-12 h-12 text-cyan-400 mb-4 drop-shadow-neon"></i>
+                            <h3 class="text-2xl font-bold font-orbitron text-white mb-4 leading-tight">Nome do projeto</h3>
+                            <p class="text-[#94a3b8] mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-cyan-400 mb-4 w-full text-sm uppercase tracking-wider">Tecnologias:</h4>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">AutomationEdge</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">Active Directory</span>
+                            <span class="bg-slate-800 text-cyan-300 text-xs font-medium px-3 py-1 border border-cyan-500/20">API REST</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-gray-800 pt-4">
+                            <h4 class="font-semibold text-purple-400 mb-4 text-sm uppercase tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Tempo criação</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="94">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-400">Padronização</span>
+                                    <span class="font-bold text-lg text-white counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SEÇÃO MEU PROCESSO -->
+        <section id="processo" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold font-orbitron text-white">Como entrego os projetos</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Atuo como parceiro de consultorias, portanto assumo a responsabilidade técnica e documental do projeto de RPA para o cliente final. 
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Passo 1 -->
+                    <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:bg-slate-900/50 rounded-none p-6 group"
+                         style="box-sizing: border-box;">
+                        <div class="bg-slate-900 p-4 rounded-full border border-cyan-500/50 mb-4 shadow-[0_0_15px_rgba(0,247,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,247,255,0.5)] transition-all">
+                            <i data-lucide="search" class="w-10 h-10 text-cyan-400 drop-shadow-neon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron text-cyan-400 mb-2">Imersão</h3>
+                        <p class="text-gray-400 text-sm">
+                            Participo de reuniões junto à consultoria e ao cliente final para entender os desafios e mapear o processo.
+                        </p>
+                    </div>
+                    <!-- Passo 2 -->
+                    <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:bg-slate-900/50 rounded-none p-6 group"
+                         style="box-sizing: border-box;">
+                        <div class="bg-slate-900 p-4 rounded-full border border-cyan-500/50 mb-4 shadow-[0_0_15px_rgba(0,247,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,247,255,0.5)] transition-all">
+                            <i data-lucide="workflow" class="w-10 h-10 text-cyan-400 drop-shadow-neon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron text-cyan-400 mb-2">Desenho</h3>
+                        <p class="text-gray-400 text-sm">
+                            Elaboro o fluxo To-Be e produzo a documentação do projeto (PDD, SDD), garantindo clareza.
+                        </p>
+                    </div>
+                    <!-- Passo 3 -->
+                    <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:bg-slate-900/50 rounded-none p-6 group"
+                         style="box-sizing: border-box;">
+                        <div class="bg-slate-900 p-4 rounded-full border border-cyan-500/50 mb-4 shadow-[0_0_15px_rgba(0,247,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,247,255,0.5)] transition-all">
+                            <i data-lucide="bot" class="w-10 h-10 text-cyan-400 drop-shadow-neon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron text-cyan-400 mb-2">Desenvolvimento</h3>
+                        <p class="text-gray-400 text-sm">
+                            Desenvolvo o robô seguindo as melhores práticas, realizo testes completos e faço demonstrações.
+                        </p>
+                    </div>
+                    <!-- Passo 4 -->
+                    <div class="flex flex-col items-center text-center scroll-reveal transition duration-300 transform hover:scale-105 hover:bg-slate-900/50 rounded-none p-6 group"
+                         style="box-sizing: border-box;">
+                        <div class="bg-slate-900 p-4 rounded-full border border-cyan-500/50 mb-4 shadow-[0_0_15px_rgba(0,247,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,247,255,0.5)] transition-all">
+                            <i data-lucide="rocket" class="w-10 h-10 text-cyan-400 drop-shadow-neon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron text-cyan-400 mb-2">Go-Live</h3>
+                        <p class="text-gray-400 text-sm">
+                            Realizo a implantação, entrego a documentação final e ofereço suporte pós-implantação.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONTATO -->
+        <section id="contato" class="py-20 md:py-32 bg-slate-900/20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold font-orbitron text-white">Vamos Trabalhar Juntos?</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Se sua consultoria busca um desenvolvedor confiável para projetos de RPA, envie uma mensagem.
+                    </p>
+                </div>
+                <div class="max-w-xl mx-auto scroll-reveal">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="sr-only">Nome</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="w-full bg-slate-900 border border-gray-700 text-white rounded-none px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="w-full bg-slate-900 border border-gray-700 text-white rounded-none px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" placeholder="Seu e-mail">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Mensagem</label>
+                            <textarea name="message" id="message" rows="4" required class="w-full bg-slate-900 border border-gray-700 text-white rounded-none px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" placeholder="Conte sobre o projeto de RPA da sua consultoria ou como posso ajudar sua equipe."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 text-black font-bold py-3 px-8 rounded-none text-lg transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(0,247,255,0.4)]">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-black border-t border-gray-800">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-gray-400 text-sm">&copy; 2025 SeuNome Aqui. Todos os direitos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-cyan-400 transition-colors drop-shadow-neon">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                     <a href="#" target="_blank" class="text-gray-400 hover:text-cyan-400 transition-colors drop-shadow-neon">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Substituir os ícones do Lucide
+        lucide.createIcons();
+
+        // Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Animação de entrada ao rolar a página
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Opcional: parar de observar depois que a animação acontece
+                    // revealObserver.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animação de contagem dos números
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // velocidade da animação
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const originalText = counter.innerText;
+            // Ajuste: sufixo é tudo após o número (ex: %)
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            let current = 0;
+
+            const updateCount = () => {
+                const increment = Math.ceil(target / speed);
+                if (current < target) {
+                    current += increment;
+                    if (current > target) current = target;
+                    counter.innerText = prefix + current + suffix;
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = prefix + target + suffix;
+                }
+            };
+            updateCount();
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.8 });
+
+        counters.forEach(counter => {
+            // Inicializa o texto como 0 + sufixo
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            counter.innerText = prefix + '0' + suffix;
+            counterObserver.observe(counter);
+        });
+
+        // Animação de partículas no fundo do Herói
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                // Neon turquoise for particles
+                let color = 'rgba(0, 247, 255, 0.8)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect(){
+            let opacityValue = 1;
+            for(let a = 0; a < particlesArray.length; a++){
+                for(let b = a; b < particlesArray.length; b++){
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width/7) * (canvas.height/7)){
+                        opacityValue = 1 - (distance/20000);
+                        // Neon purple for connections
+                        ctx.strokeStyle = `rgba(189, 0, 255, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Use canvas dimensions
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+        
+        init();
+        animate();
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>

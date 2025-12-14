@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial | Desenvolvimento Web</title>
+    <meta name="description" content="Proposta de desenvolvimento de site profissional.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Corporate Blue
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            400: '#34d399', // Tech Green/Teal
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        neutral: {
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-600 antialiased bg-gray-50 selection:bg-primary-100 selection:text-primary-900">
+
+    <!-- Header / Navegação Simplificada -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 py-6 bg-transparent">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-heading font-bold text-gray-900 tracking-tight">
+                    Domingos<span class="text-primary-600">Rodrigues</span>.
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 font-medium">
+                    <a href="#proposta" class="text-gray-700 hover:text-primary-600 transition-colors">A Proposta</a>
+                    <a href="#entregaveis" class="text-gray-700 hover:text-primary-600 transition-colors">O Que Inclui</a>
+                    <a href="#modelos" class="text-gray-700 hover:text-primary-600 transition-colors">Opções de Design</a>
+                    <a href="#contato" class="px-6 py-2.5 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition-all shadow-lg shadow-primary-500/30 transform hover:-translate-y-0.5">
+                        Aceitar Proposta
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section: Introdução da Proposta -->
+    <section id="proposta" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-100 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-secondary-400 rounded-full blur-3xl opacity-20"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="flex flex-col items-center text-center">
+                <div class="reveal active max-w-4xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-primary-50 text-primary-600 text-sm font-semibold mb-6 border border-primary-100">
+                        Documento Comercial #15-12-2025
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-gray-900 leading-tight mb-6">
+                        Proposta de Desenvolvimento de Portfólio para <span class="text-primary-600">Profissional de Automações</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+                        Apresento a seguir o escopo técnico e visual para a criação do seu site profissional com portfólio. Uma solução focada em performance, design moderno e conversão.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#modelos" class="w-full sm:w-auto px-8 py-4 bg-primary-600 text-white rounded-full font-bold text-lg hover:bg-primary-700 transition-all shadow-xl shadow-primary-600/30 transform hover:-translate-y-1">
+                            Ver Opções de Layout
+                        </a>
+                        <a href="#entregaveis" class="w-full sm:w-auto px-8 py-4 bg-white text-gray-900 border border-gray-200 rounded-full font-bold text-lg hover:bg-gray-50 hover:border-gray-300 transition-all flex items-center justify-center gap-2">
+                            Detalhes Técnicos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entregáveis (Escopo) -->
+    <section id="entregaveis" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-primary-600 uppercase tracking-widest mb-3">Escopo do Projeto</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">O que será entregue</h3>
+                <p class="text-gray-600">Um pacote completo para garantir que sua presença digital seja sólida e profissional.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Desenvolvimento -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center text-primary-600 mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">1. Desenvolvimento do Site</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Criação de um site one-page responsivo (adaptável a celulares e tablets), utilizando tecnologias modernas (HTML5, CSS3/Tailwind) para garantir máxima velocidade e SEO.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mt-4">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Layout Exclusivo</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Otimização de Imagens</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Integração com WhatsApp</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Formulário -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 reveal delay-100">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">2. Configuração de Formulário</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Implementação funcional do formulário de contato. Os dados preenchidos pelos visitantes serão encaminhados diretamente para o seu e-mail corporativo.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mt-4">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Validação de campos</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Proteção Anti-spam básica</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Redirecionamento pós-envio</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Deploy -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 reveal delay-200">
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">3. Deploy e Hospedagem</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Colocação do site no ar (deploy). Configuração do domínio e certificado de segurança SSL. Também poderá hospedar gratuitamente no GitHub Pages, Vercel, Netlify etc.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mt-4">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Configuração de DNS</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> SSL Incluso (HTTPS)</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Testes em produção</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Opções / Modelos -->
+    <section id="modelos" class="py-20 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-primary-600 uppercase tracking-widest mb-3">Visual e Estilo</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">Escolha seu Layout</h3>
+                <p class="text-gray-600">Selecionei algumas opções de design que se alinham com seu objetivo profissional. Clique para visualizar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Opção 1 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-1.png" alt="Opção Corporativa Clean" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo1" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Tech Neon Cyberpunk </h4>
+                        <p class="text-gray-600 text-sm mb-4">Combina fundos escuros com cores neon vibrantes e tipografia geométrica. Ideal para portfólios que desejam comunicar vanguarda, criatividade e domínio técnico.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Profissionais de Automação, IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 2 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-100">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-2.png" alt="Opção Criativa Bold" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo2" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Elegante Corporativo</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo tech contemporâneo com forte apelo profissional que comunica autoridade, confiabilidade e capacidade de transformar processos manuais em automações escaláveis.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Integrações, Serviços sob Medida</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 3 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-200">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-3.png" alt="Opção Modern Tech" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo3" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Minimalista Clean Branco</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo minimalista, clean e extremamente leve, criando uma experiência visual clara, organizada e acessível. Ideal para profissionais de automação que atuam de forma educacional ou consultiva.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Concultorias, Cursos, Palestras</span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Opção 4 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-4.png" alt="Opção Corporativa Clean" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo1" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Tech Futurista</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo ousado, que reforça a sensação de inovação e tecnologia de ponta. Comunica domínio avançado de sistemas, integrações complexas e automações em escala.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Startups e Profissionais Tech-Forward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 5 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-100">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-5.png" alt="Opção Criativa Bold" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo2" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Startup Friendly</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo criativo, vibrante e moderno, com cores intensas que transmitem energia, inovação e dinamismo, refletindo um posicionamento jovem e ousado.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Startups e Agências</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 6 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-200">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-6.png" alt="Opção Modern Tech" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo3" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Startup Vibrante</h4>
+                        <p class="text-gray-600 text-sm mb-4">Design energético, acessível e altamente moderno, com cores intensas, tipografia arredondada e elementos visuais lúdicos que transmitem movimento e criatividade.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Produtos Digitais e SaaS</span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Opção 7 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-7.png" alt="Opção Corporativa Clean" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo1" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Tech Horizon</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo tech moderno e imersivo que transmite sofisticação técnica, inovação, domínio tecnológico, organização, confiabilidade e foco em resultados mensuráveis.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Serviços em Ambientes Críticos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 8 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-100">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-8.png" alt="Opção Criativa Bold" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo2" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Premium Corporativo</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estética séria que transmite exclusividade, autoridade, confiança, maturidade técnica e posicionamento executivo.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Soluções de Alto Ticket</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opção 9 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 reveal delay-200">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./images/site-9.png" alt="Opção Modern Tech" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <!-- Overlay com Link -->
+                        <div class="absolute inset-0 bg-primary-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="https://example.com/demo3" target="_blank" class="px-6 py-3 bg-white text-primary-900 font-bold rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary-50">
+                                Ver Demo Ao Vivo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Orgânico Suave</h4>
+                        <p class="text-gray-600 text-sm mb-4">Estilo orgânico e acolhedor, transmitindo calma, equilíbrio e proximidade humana. Ideal para quando a automação recupera tempo para o cuidado com pessoas.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase">Ideal para</span>
+                            <span class="text-xs font-bold text-primary-600">Nichos de Bem-Estar, Humanizados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-primary-600 uppercase tracking-widest mb-3">Prazos</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">Cronograma Estimado</h3>
+                <p class="text-gray-600">Previsão de 3 horas úteis para a entrega final, divididas nas seguintes etapas:</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative border-l-2 border-primary-200 ml-4 md:ml-0 space-y-12">
+                    <!-- Etapa 1 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center group reveal">
+                        <div class="absolute -left-2.5 md:static md:w-32 md:text-right md:pr-8">
+                            <div class="w-5 h-5 bg-primary-600 rounded-full md:hidden"></div>
+                            <span class="hidden md:block font-bold text-primary-600">Hora 1</span>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:pl-8 border-l-0 md:border-l-2 border-primary-200 flex-1">
+                             <h4 class="text-xl font-bold text-gray-900">Briefing</h4>
+                             <p class="text-gray-600 text-sm mt-1">Coleta de informações sobre o cliente</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Etapa 2 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center group reveal delay-100">
+                        <div class="absolute -left-2.5 md:static md:w-32 md:text-right md:pr-8">
+                             <div class="w-5 h-5 bg-primary-600 rounded-full md:hidden"></div>
+                             <span class="hidden md:block font-bold text-primary-600">Hora 2</span>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:pl-8 border-l-0 md:border-l-2 border-primary-200 flex-1">
+                             <h4 class="text-xl font-bold text-gray-900">Adição de Informações</h4>
+                             <p class="text-gray-600 text-sm mt-1">Inserção das informações do cliente no site: nome, logo, descrição, projetos etc.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center group reveal delay-200">
+                        <div class="absolute -left-2.5 md:static md:w-32 md:text-right md:pr-8">
+                             <div class="w-5 h-5 bg-primary-600 rounded-full md:hidden"></div>
+                             <span class="hidden md:block font-bold text-primary-600">Hora 3</span>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:pl-8 border-l-0 md:border-l-2 border-primary-200 flex-1">
+                             <h4 class="text-xl font-bold text-gray-900">Configurações & Deploy</h4>
+                             <p class="text-gray-600 text-sm mt-1">Configuração do formulário de e-mail, integração com WhatsApp e deploy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investimento / Preço -->
+    <section id="investimento" class="py-20 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-sm font-bold text-primary-600 uppercase tracking-widest mb-3">Investimento</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-2">Valor Exclusivo</h3>
+                <p class="text-gray-500 mb-10">Condição especial preparada para você.</p>
+                
+                <div class="bg-primary-50 rounded-3xl p-10 border border-primary-100 shadow-lg inline-block w-full max-w-lg relative overflow-hidden">
+                    <!-- Decorative background circle -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-200 rounded-full opacity-50 blur-2xl"></div>
+                    
+                    <p class="text-lg font-medium text-gray-600 mb-2">Valor simbólico para a comunidade RPAFlix</p>
+                    <div class="flex items-center justify-center gap-1 mb-4">
+                        <span class="text-2xl font-bold text-gray-500 mt-2">R$</span>
+                        <span class="text-6xl md:text-7xl font-heading font-extrabold text-primary-600 tracking-tight">100,00</span>
+                    </div>
+                    <p class="text-sm text-primary-600 font-semibold bg-primary-100 py-1 px-4 rounded-full inline-block mb-6">
+                        Apenas R$ 100,00!
+                    </p>
+                    
+                    <div class="border-t border-primary-200 pt-6">
+                            <p class="text-xs text-gray-500 italic">
+                                * Alterações no layout e estilo estarão sujeitas a cobranças adicionais, a combinar.
+                            </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Aprovação -->
+    <section id="contato" class="py-20 bg-primary-700 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary-900 opacity-30 pattern-grid-lg"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10 text-center reveal">
+            <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">Vamos iniciar o projeto?</h2>
+            <p class="text-xl text-primary-100 mb-10 max-w-2xl mx-auto">
+                Para dar o aceite nesta proposta e iniciarmos o desenvolvimento, basta clicar no botão abaixo ou entrar em contato.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://api.whatsapp.com/send/?phone=+5575998662804&text=Ol%C3%A1!%20Eu%20gostaria%20de%20ter%20um%20portf%C3%B3lio%20atraente%20e%20fortalecer%20minha%20presen%C3%A7a%20como%20profissional%20de%20automa%C3%A7%C3%B5es.&type=phone_number&app_absent=0" class="px-8 py-4 bg-white text-primary-700 font-bold rounded-full text-lg hover:bg-gray-100 transition-all shadow-lg transform hover:-translate-y-1">
+                    Aceitar Proposta via WhatsApp
+                </a>
+                <a href="mailto:domingosrodrigues.dev@gmail.com?subject=Aceite%20de%20Proposta" class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full text-lg hover:bg-white/10 transition-all shadow-lg flex items-center justify-center gap-2">
+                    Responder por E-mail
+                </a>
+            </div>
+            <p class="mt-8 text-sm text-primary-200 opacity-80">
+                Esta proposta é válida por 7 dias.
+            </p>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-neutral-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="col-span-1">
+                    <a href="#" class="text-2xl font-heading font-bold text-white tracking-tight mb-4 block">
+                        Domingos Rodrigues<span class="text-primary-600">Dev</span>.
+                    </a>
+                    <p class="text-sm">Desenvolvimento web profissional focado em resultados.</p>
+                </div>
+                
+                <div>
+                    <h5 class="text-white font-bold mb-4">Contato</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li>domingosrodrigues.dev@gmail.com</li>
+                        <li>(75) 99866-2804</li>
+                    </ul>
+                </div>
+
+                <div class="md:text-right">
+                    <p class="text-sm">&copy; 2025 Domingos Rodrigues. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Vanilla Inline -->
+    <script>
+        // Sticky Header Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('nav-scrolled');
+            } else {
+                header.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de mostrar seu trabalho e fortalecer sua presença profissional? Em alguns instantes você poderá ter seu portfólio pronto!",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+5575998662804"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Olá! Eu gostaria de ter um portfólio atraente e fortalecer minha presença como profissional de automações.",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>
