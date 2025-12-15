@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Especialista RPA | Portfólio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Markdown Parser -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              black: '#000000',
+              surface: '#0A0A0A',
+              elevated: '#121212',
+              primary: '#1ED760',
+              'primary-hover': '#17B653',
+              border: '#1F1F1F',
+              'text-main': '#E5E7EB',
+              'text-muted': '#9CA3AF',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.8s ease-out forwards',
+              'slide-up': 'slideUp 0.8s ease-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+            }
+          },
+        },
+      }
+    </script>
+    
+    <style>
+      body {
+        background-color: #000000;
+        color: #E5E7EB;
+        font-family: 'Inter', sans-serif;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0A0A;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1F1F1F;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #1ED760;
+      }
+
+      /* Markdown Styles */
+      .prose h3 { color: #1ED760; font-weight: 700; margin-top: 1rem; margin-bottom: 0.5rem; }
+      .prose strong { color: white; }
+      .prose ul { list-style-type: disc; padding-left: 1rem; color: #d1d5db; }
+      .prose li { margin-bottom: 0.25rem; }
+      .prose li::marker { color: #1ED760; }
+      .prose code { background-color: black; padding: 0.125rem 0.25rem; border-radius: 0.25rem; color: #1ED760; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+      .prose p { margin-bottom: 0.75rem; }
+    </style>
+
+    <!-- Import Map for Gemini SDK -->
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-markdown": "https://esm.sh/react-markdown@^10.1.0"
+  }
+}
+</script>
+</head>
+<body class="selection:bg-primary selection:text-black">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-border">
+      <div class="container mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" class="text-xl font-bold text-white tracking-tight">
+          SeuNome<span class="text-primary">.Aqui</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Sobre</a>
+          <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Projetos</a>
+          <a href="#process" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Processo</a>
+          <a href="#consultant" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Consultor AI</a>
+          <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Contato</a>
+        </nav>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-primary">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-black border-b border-border absolute w-full">
+        <nav class="flex flex-col p-4 space-y-4">
+          <a href="#about" class="block text-gray-300 hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all">Sobre</a>
+          <a href="#projects" class="block text-gray-300 hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all">Projetos</a>
+          <a href="#process" class="block text-gray-300 hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all">Processo</a>
+          <a href="#consultant" class="block text-gray-300 hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all">Consultor AI</a>
+          <a href="#contact" class="block text-gray-300 hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-black">
+          <canvas id="hero-canvas" class="absolute top-0 left-0 w-full h-full z-0 opacity-40"></canvas>
+          <div class="relative z-10 container mx-auto px-6">
+            <h1 class="text-4xl md:text-7xl font-bold text-gray-300 leading-tight mb-6 animate-fade-in">
+              Especialista em RPA <span class="text-primary">&</span> <br/> 
+              Arquiteto de Automação
+            </h1>
+            <p class=" lg:text-xl text-gray-300 leading-tight mb-4 max-w-4xl mx-auto" style="animation-delay: 0.2s;">
+              Sou especialista em RPA com <strong>[Ferramenta]</strong>, mas seja qual for a tecnologia, minha prioridade é Minha prioridade é [sua proposta de valor, missão etc]. [Aqui, haverá comentários sobre seus diferenciais e o que direciona seu trabalho.]
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 animate-slide-up" style="animation-delay: 0.4s;">
+              <a href="#projects" class="inline-flex justify-center items-center bg-primary text-black px-8 py-3 rounded-xl font-semibold hover:bg-primary-hover transition-all duration-200 transform hover:-translate-y-1">
+                Ver Projetos
+              </a>
+              <a href="#consultant" class="inline-flex justify-center items-center border border-border bg-surface text-text-main px-8 py-3 rounded-xl font-semibold hover:border-primary hover:text-primary transition-all duration-200">
+                Falar com Consultor AI
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-black">
+          <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+              <div class="md:col-span-2 relative">
+                <div class="relative z-10 rounded-full border-2 border-primary p-2 w-64 h-64 md:w-80 md:h-80 mx-auto shadow-[0_0_40px_rgba(30,215,96,0.15)]">
+                  <img src="https://picsum.photos/400/400?grayscale" alt="Profile" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500"/>
+                </div>
+                <div class="absolute top-10 left-0 w-24 h-24 border-t-2 border-l-2 border-text-muted opacity-20 -translate-x-4 -translate-y-4"></div>
+                <div class="absolute bottom-10 right-0 w-24 h-24 border-b-2 border-r-2 border-text-muted opacity-20 translate-x-4 translate-y-4"></div>
+              </div>
+              
+              <div class="md:col-span-3">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Sobre Mim</h2>
+                <div class="space-y-6 text-text-muted">
+                  <p>
+                    Olá! Sou <span class="text-white font-semibold">[Seu Nome]</span> especialista em RPA com foco em [foco do seu trabalho].
+                  </p>
+                  <p>
+                    Minha trajetória começou em [ano] como aprendiz de TI e evoluiu até [ponto que sua carreira alcançou]. 
+                    Foi nessa jornada que entendi: <strong>[alguma percepção que você desenvolveu e que passou a orientar sua atuação desde então]</strong> — e foi justamente isso que [efeito de ser guiado por esta percepção].
+                  </p>
+                  <p>
+                    Tenho sólida experiência com ferramentas como <strong class="text-white font-semibold">[Ferramenta]</strong> e 
+                            <strong class="text-white font-semibold">[Ferramenta]</strong>, além de flexibilidade para desenvolver scripts em diversas linguagens como
+                            <strong class="text-white font-semibold">[Ferramenta]</strong>, <strong class="text-white font-semibold">[Ferramenta]</strong>, 
+                            <strong class="text-white font-semibold">[Ferramenta]</strong>, <strong class="text-white font-semibold">[Ferramenta]</strong> e outros.
+                            Não importa a ferramenta, meu foco é entregar [descrição do que você entrega].
+                  </p>
+                </div>
+                <div class="mt-8">
+                  <h3 class="text-xl font-bold text-white mb-4">Principais competências e ferramentas</h3>
+                  <div class="flex flex-wrap gap-3">
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">UiPath</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">Power Automate</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">Python</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">Selenium</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">SQL</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">REST APIs</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">OCR</span>
+                    <span class="bg-elevated text-text-main text-sm px-4 py-2 rounded-lg border border-border hover:border-primary/50 transition-colors">Machine Learning</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 bg-black relative">
+           <!-- Background accent -->
+          <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+          
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+              <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Projetos em Destaque</h2>
+              <p class="text-text-muted max-w-xl mx-auto">Soluções de automação escaláveis entregando ROI mensurável.</p>
+            </div>
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+               <!-- Projects rendered via JS -->
+            </div>
+          </div>
+        </section>
+        <!-- Process Section -->
+        <section id="process" class="py-24 bg-surface border-y border-border">
+          <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+              <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Meu Processo</h2>
+              <p class="text-text-muted">Da descoberta à implantação, uma abordagem estruturada para a automação.</p>
+            </div>
+    
+            <div id="process-grid" class="grid md:grid-cols-4 gap-8">
+              <!-- Process rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-surface relative">
+          <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+              <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Vamos Trabalhar Juntos</h2>
+              <p class="text-text-muted max-w-2xl mx-auto">
+                Pronto para otimizar sua força de trabalho? Envie-me uma mensagem sobre as necessidades do seu projeto.
+              </p>
+            </div>
+    
+            <div class="max-w-xl mx-auto bg-black p-8 rounded-2xl border border-border shadow-2xl">
+              <form action="#" method="post" class="space-y-6">
+                <div>
+                  <label htmlFor="name" class="block text-sm font-medium text-text-muted mb-2">Nome</label>
+                  <input type="text" id="name" name="name" class="w-full bg-elevated border border-border rounded-lg px-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Seu Nome"/>
+                </div>
+                <div>
+                  <label htmlFor="email" class="block text-sm font-medium text-text-muted mb-2">Email</label>
+                  <input type="email" name="email" id="email" class="w-full bg-elevated border border-border rounded-lg px-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="seu@email.com"/>
+                </div>
+                <div>
+                  <label htmlFor="message" class="block text-sm font-medium text-text-muted mb-2">Mensagem</label>
+                  <textarea id="message" name="message" rows="4" class="w-full bg-elevated border border-border rounded-lg px-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Conte-me sobre o processo que você quer automatizar..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-black font-bold py-3 px-6 rounded-xl hover:bg-primary-hover transition-colors shadow-lg shadow-primary/20">
+                  Enviar Mensagem
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-border">
+      <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-text-muted text-sm">
+          &copy; <span id="year"></span> RPA Developer Portfolio. Todos os direitos reservados.
+        </div>
+        <div class="flex gap-6">
+          <a href="#" class="text-text-muted hover:text-primary transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+          <a href="#" class="text-text-muted hover:text-primary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+          <a href="#" class="text-text-muted hover:text-primary transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Polyfill process.env for the SDK
+        window.process = { env: { API_KEY: 'YOUR_API_KEY_HERE' } };
+
+        // Data
+        const projects = [
+            {
+                id: '1',
+                title: 'Automação de Processamento de Faturas',
+                description: 'Automação ponta a ponta para processamento de faturas de fornecedores em alto volume. Extração de dados via OCR, validação no SAP ERP e agendamento de pagamentos.',
+                icon: 'file-text',
+                technologies: ['UiPath', 'Abbyy FlexiCapture', 'SAP ERP', 'SQL Server'],
+                results: [{ label: 'Tempo de Processamento', value: '-85%' }, { label: 'Taxa de Precisão', value: '99.9%', highlight: true }, { label: 'Economia de FTE', value: '4.5' }]
+            },
+            {
+                id: '2',
+                title: 'Bot de Reconciliação Financeira',
+                description: 'Reconciliação diária automatizada entre extratos bancários e sistemas de contabilidade interna em 15 portais bancários diferentes.',
+                icon: 'receipt',
+                technologies: ['Automation Anywhere', 'Python', 'REST API', 'Excel Macros'],
+                results: [{ label: 'Tempo Operacional Diário', value: '-4h' }, { label: 'Conformidade de Auditoria', value: '100%' }, { label: 'Redução de Erros', value: '100%', highlight: true }]
+            },
+            {
+                id: '3',
+                title: 'Provisionamento de Acesso de Usuário',
+                description: 'Orquestração do processo de integração de novos contratados. Criação automática de contas no AD, Office 365 e Jira com base em gatilhos do RH.',
+                icon: 'key',
+                technologies: ['Power Automate', 'Active Directory', 'ServiceNow', 'Azure AD'],
+                results: [{ label: 'Melhoria de SLA', value: '24h → 5m' }, { label: 'Volume de Chamados', value: '-30%' }, { label: 'Satisfação', value: '+40%' }]
+            },
+            {
+                id: '4',
+                title: 'Motor de Auditoria de Compliance',
+                description: 'Bot que rastreia documentos internos e verifica a conformidade regulatória usando LLMs para análise semântica.',
+                icon: 'file-check-2',
+                technologies: ['Python', 'LangChain', 'OpenAI API', 'Selenium'],
+                results: [{ label: 'Cobertura de Auditoria', value: '100%' }, { label: 'Detecção de Risco', value: 'Tempo Real' }, { label: 'Esforço Manual', value: 'Zero' }]
+            },
+            {
+                id: '5',
+                title: 'Fluxo de Onboarding de Clientes',
+                description: 'Processo de KYC simplificado integrando APIs de verificação de identidade com entrada no CRM e sequências de e-mail de boas-vindas.',
+                icon: 'user-plus',
+                technologies: ['Blue Prism', 'Salesforce', 'RestSharp', 'JSON'],
+                results: [{ label: 'Tempo de Valor', value: '-60%' }, { label: 'Integridade de Dados', value: 'Alta' }, { label: 'Taxa de Churn', value: '-5%' }]
+            },
+            {
+                id: '6',
+                title: 'Geração de Documentos de RH',
+                description: 'Geração automatizada de contratos, cartas de promoção e certificados com base em gatilhos de dados do SAP HCM.',
+                icon: 'id-card',
+                technologies: ['UiPath', 'Word Interop', 'SAP HCM', 'Outlook'],
+                results: [{ label: 'Docs Gerados', value: '5k/mês' }, { label: 'Retorno', value: 'Instantâneo' }, { label: 'Padronização', value: '100%' }]
+            }
+        ];
+
+        const processSteps = [
+            { id: 'p1', title: 'Descoberta & Imersão', description: 'Mergulho fundo em seus fluxos de trabalho existentes para identificar gargalos e validar a viabilidade da automação.', icon: 'search' },
+            { id: 'p2', title: 'Arquitetura & Design', description: 'Criação de Documentos de Design de Solução (SDD) e PDDs detalhados para garantir escalabilidade e segurança.', icon: 'workflow' },
+            { id: 'p3', title: 'Desenvolvimento & Testes', description: 'Construção de bots robustos com tratamento rigoroso de exceções e fases de testes unitários.', icon: 'bot' },
+            { id: 'p4', title: 'Implantação & Suporte', description: 'Período de hypercare, implantação perfeita em produção e entrega de documentação abrangente.', icon: 'rocket' }
+        ];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            renderProcess();
+            initHeroAnimation();
+            initMobileMenu();
+            initChat();
+            document.getElementById('year').textContent = new Date().getFullYear();
+            lucide.createIcons();
+        });
+
+        // Render Functions
+        function renderProjects() {
+            const container = document.getElementById('projects-grid');
+            container.innerHTML = projects.map(project => `
+                <div class="bg-surface border border-border rounded-2xl p-7 hover:border-primary transition-all duration-300 hover:shadow-[0_0_30px_rgba(30,215,96,0.1)] group flex flex-col">
+                    <div class="mb-6 text-primary group-hover:text-primary-hover transition-colors">
+                        <i data-lucide="${project.icon}" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">${project.title}</h3>
+                    <p class="text-text-muted text-sm leading-relaxed mb-6 flex-grow">${project.description}</p>
+                    <div class="mb-6">
+                        <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-3">Tech Stack</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${project.technologies.map(tech => `<span class="px-3 py-1 bg-elevated border border-border rounded-full text-xs font-mono text-primary">${tech}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="border-t border-border pt-4 mt-auto">
+                        <div class="flex justify-between items-end">
+                            ${project.results.map(res => `
+                                <div class="text-center">
+                                    <div class="font-bold text-lg ${res.highlight ? 'text-primary' : 'text-white'}">${res.value}</div>
+                                    <div class="text-[10px] text-text-muted uppercase tracking-wide">${res.label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProcess() {
+            const container = document.getElementById('process-grid');
+            container.innerHTML = processSteps.map((step, index) => `
+                <div class="relative group">
+                    ${index < processSteps.length - 1 ? `<div class="hidden md:block absolute top-8 left-1/2 w-full h-[2px] bg-border -z-10 group-hover:bg-primary/30 transition-colors"></div>` : ''}
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-elevated border-2 border-primary rounded-full flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <div class="text-primary"><i data-lucide="${step.icon}" class="w-7 h-7"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">${step.title}</h3>
+                        <p class="text-text-muted text-sm leading-relaxed max-w-xs">${step.description}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+
+        // Hero Animation
+        function initHeroAnimation() {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particlesArray = [];
+            const numberOfParticles = (canvas.height * canvas.width) / 9000;
+
+            class Particle {
+                constructor(x, y, directionX, directionY, size, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.directionX = directionX;
+                    this.directionY = directionY;
+                    this.size = size;
+                    this.color = color;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+                update() {
+                    if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                    if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                    this.x += this.directionX;
+                    this.y += this.directionY;
+                    this.draw();
+                }
+            }
+
+            function init() {
+                particlesArray = [];
+                for (let i = 0; i < numberOfParticles; i++) {
+                    const size = (Math.random() * 2) + 1;
+                    const x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                    const y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    const directionX = (Math.random() * 0.4) - 0.2;
+                    const directionY = (Math.random() * 0.4) - 0.2;
+                    const color = 'rgba(30, 215, 96, 0.4)';
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                }
+            }
+
+            function connect() {
+                let opacityValue = 1;
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        const distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                                       ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                        if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                            opacityValue = 1 - (distance / 20000);
+                            ctx.strokeStyle = `rgba(30, 215, 96, ${opacityValue * 0.2})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                }
+                connect();
+            }
+
+            init();
+            animate();
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                init();
+            });
+        }
+
+        // Mobile Menu
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = btn.querySelector('i');
+            let isOpen = false;
+
+            btn.addEventListener('click', () => {
+                isOpen = !isOpen;
+                menu.classList.toggle('hidden');
+            });
+            
+            // Close menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                   isOpen = false;
+                   menu.classList.add('hidden');
+                });
+            });
+        }
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>

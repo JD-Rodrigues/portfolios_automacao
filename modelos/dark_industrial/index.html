@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeuNome Aqui | Área Profissional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Rajdhani, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* =========================================
+           DARK INDUSTRIAL SYSTEM - SPECIFICATIONS
+           ========================================= */
+
+        :root {
+            --bg-main: #0E0E0E;       /* Preto industrial */
+            --bg-surface: #171717;    /* Chapas / painéis */
+            --bg-elevated: #1F1F1F;   /* Elevação */
+            
+            --primary: #F59E0B;       /* Amarelo sinalização */
+            --primary-dim: #D97706;   /* Amarelo queimado */
+            
+            --secondary: #9CA3AF;     /* Cinza técnico */
+            
+            --text-main: #E5E7EB;
+            --text-muted: #A1A1AA;
+            
+            --border: #2A2A2A;
+        }
+
+        /* Body & Background Texture */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            /* Textura sutil de concreto/metal */
+            background-image: radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Typography - Industrial Headers */
+        h1, h2, h3, .font-heading {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* Typography - Code/Technical */
+        .font-mono, code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* H2 Specification */
+        h2 {
+            text-transform: uppercase;
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Decorative Line for H2 */
+        h2::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 3px;
+            background: var(--primary);
+            margin-top: 10px;
+        }
+        
+        /* Centralizar a linha decorativa quando o texto estiver centralizado */
+        .text-center h2::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Component: Button (Sinalização Industrial) */
+        .btn-primary {
+            background: var(--primary);
+            color: #1F1300;
+            padding: 0.75rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dim);
+            color: #000;
+        }
+        
+        /* Secondary Button (Outline Style for Industrial Theme) */
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.75rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+        }
+
+        /* Component: Card (Placa Metálica) */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 28px;
+            position: relative;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Detalhe "Rebite Industrial" */
+        .card::before {
+            content: "● ● ●";
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            color: var(--secondary);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            font-family: 'Inter', sans-serif;
+            pointer-events: none;
+        }
+
+        /* Utility Classes for Colors */
+        .text-primary { color: var(--primary) !important; }
+        .text-secondary { color: var(--secondary) !important; }
+        .bg-primary { background-color: var(--primary) !important; }
+        .border-primary { border-color: var(--primary) !important; }
+        .hover-text-primary:hover { color: var(--primary) !important; }
+        .hover-bg-primary:hover { background-color: var(--primary) !important; }
+
+        /* Layout overrides */
+        section {
+            padding: 96px 0;
+        }
+        
+        /* Remover o gradiente body::before anterior e usar o especificado no body */
+        body::before {
+            display: none;
+        }
+
+        /* Scroll Reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Canvas */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.6; /* Slight increase for visibility on dark bg */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            display: flex;
+            justify-content: center;
+        }
+
+        @media screen and (max-width: 600px) {
+            .hero-btn {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-btn button, .hero-btn a {
+                width: 70%;                   
+            }
+        }
+
+        .counter {
+            display: inline-block;
+            min-width: 3.5ch;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+        }
+        
+        /* Mobile menu overrides */
+        #mobile-menu {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header class="bg-[#171717]/90 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-[#2A2A2A]">
+        <div class="container mx-auto px-6 py-2 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold text-white flex items-center h-12 font-heading tracking-wider">SeuNome<span class="text-primary">Aqui</span></a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium h-12">
+                <a href="#sobre" class="text-gray-300 hover-text-primary transition-colors duration-300 uppercase tracking-widest font-heading">Sobre</a>
+                <a href="#projetos" class="text-gray-300 hover-text-primary transition-colors duration-300 uppercase tracking-widest font-heading">Projetos</a>
+                <a href="#processo" class="text-gray-300 hover-text-primary transition-colors duration-300 uppercase tracking-widest font-heading">Meu Processo</a>
+                <a href="#contato" class="btn-primary ml-2 no-underline">Contato</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white hover-text-primary">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#sobre" class="block text-center py-3 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase">Sobre</a>
+            <a href="#projetos" class="block text-center py-3 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase">Projetos</a>
+            <a href="#processo" class="block text-center py-3 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase">Meu Processo</a>
+            <a href="#contato" class="block text-center py-3 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERÓI - APRESENTAÇÃO INICIAL -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden !py-0">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content container mx-auto px-6">
+                <h1 id="headline-anim"
+                    class="text-3xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4 max-w-4xl mx-auto font-heading uppercase">
+                    Especialista em RPA com <span class="text-primary">[Ferramenta]</span>
+                </h1>
+                <p id="headline-below" class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 font-light">
+                    Sou especialista em RPA com <strong class="text-white">[Ferramenta]</strong>, mas seja qual for a tecnologia, minha prioridade é [sua proposta de valor, missão etc]. Aqui, haverá comentários sobre seus diferenciais e o que direciona seu trabalho.
+                </p>
+                <div class="hero-btn flex flex-col md:flex-row justify-center items-center gap-6" >
+                    <a href="#sobre" class="btn-secondary text-lg">
+                        Me conheça
+                    </a>        
+                    <a href="#projetos" class="btn-primary text-lg">
+                        Meus Projetos
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2 scroll-reveal">
+                        <!-- Imagem com borda mais reta (rounded-md ~= 4px/6px) e borda sutil -->
+                        <div class="relative p-2 border border-[#2A2A2A] bg-[#171717] rounded-md">
+                             <img src="src/perfil.png" alt="Foto profissional" class="rounded-[4px] w-full"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/171717/F59E0B?text=FOTO'">
+                            <!-- Detalhe decorativo nos cantos -->
+                            <div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary"></div>
+                            <div class="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary"></div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 scroll-reveal">
+                        <h2 class="text-white mb-4">Sobre mim</h2>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            Olá! Sou o [SeuNome], especialista em RPA com foco em [foco do seu trabalho].
+                            Minha trajetória começou em [ano] como aprendiz de TI e evoluiu até [ponto que sua carreira alcançou]. 
+                            Foi nessa jornada que entendi: <strong class="text-white">[alguma percepção que você desenvolveu e que passou a orientar sua atuação desde então]</strong> — e foi justamente isso que [efeito de ser guiado por esta percepção].
+                            Tenho sólida experiência com ferramentas como <strong class="text-primary">[Ferramenta]</strong> e 
+                            <strong class="text-primary">[Ferramenta]</strong>, além de flexibilidade para desenvolver scripts em diversas linguagens como
+                            <strong class="text-primary">[Ferramenta]</strong>, <strong class="text-primary">[Ferramenta]</strong>, 
+                            <strong class="text-primary">[Ferramenta]</strong>, <strong class="text-primary">[Ferramenta]</strong> e outros.
+                            Não importa a ferramenta, meu foco é entregar [descrição do que você entrega].
+                        </p>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            Já participei em diversos projetos em áreas como [áreas em que você já atuou] — 
+                            experiências que me deram uma visão ampla de como a automação pode ser um diferencial 
+                            competitivo em qualquer negócio. Hoje, atuo como <strong>[modelo de trabalho/relação empregatícia]</strong> [posição ocupada junto às empresas], 
+                            entregando [principal tipo de entrega] para [tipo(s) de cliente(s)].
+                        </p>
+                        <h3 class="text-xl font-bold text-white mb-4 font-heading uppercase tracking-wide">Principais competências e ferramentas</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- Tags com estilo JetBrains Mono e cores do tema -->
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">Serviço</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">Serviço</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Integração]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                            <span class="bg-[#1F1F1F] text-primary border border-[#2A2A2A] font-mono text-sm px-4 py-2 rounded-[4px]">[Ferramenta]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS -->
+        <section id="projetos" class="bg-[#0E0E0E]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-white">Projetos em destaque</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Cases de sucesso de automações desenvolvidas por mim que causaram impacto real no negócio dos clientes.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto 1 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="file-text" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start"> <!-- Tecnologias -->
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">AutomationEdge</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">OCR</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">JavaScript</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Web</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">PowerShell</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">SAP</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Redução tempo</span>
+                                    <span class="font-bold text-lg counter" data-target="77">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Redução erros</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Redução riscos</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 2 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="receipt" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">AutomationEdge</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">VBScript</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">PowerShell</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">OCR</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">SAP</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Web</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">JavaScript</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Tempo process.</span>
+                                    <span class="font-bold text-lg counter" data-target="80">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Redução erros</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Risco inadimpl.</span>
+                                    <span class="font-bold text-sm text-primary font-mono uppercase">Significativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="key" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">AutomationEdge</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Maestro</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">VBScript</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">API REST</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">JavaScript</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Tempo atend.</span>
+                                    <span class="font-bold text-lg counter" data-target="90">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Otimização</span>
+                                    <span class="font-bold text-sm text-primary font-mono uppercase">Significativo</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Red. Manual</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 4 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="file-check-2" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">n8n</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">API REST</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">LLM OpenAI</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Supabase</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Javascript</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Tempo aval.</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Qualidade</span>
+                                    <span class="font-bold text-sm text-primary font-mono uppercase">Elevado</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Otimização</span>
+                                    <span class="font-bold text-sm text-primary font-mono uppercase">Significativa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 5 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="user-plus" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">AutomationEdge</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Senior ERP</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Web</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Computer Vision</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Tempo cadastro</span>
+                                    <span class="font-bold text-lg counter" data-target="93">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Redução erros</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Esq. reduzidos</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 6 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <i data-lucide="id-card-lanyard" class="w-12 h-12 text-primary mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Nome do projeto</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">descrição descrição  descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição descrição</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4 min-h-[70px] items-start">
+                            <h4 class="font-semibold text-primary mb-4 w-full font-heading uppercase text-sm tracking-wider">Tecnologias:</h4>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">AutomationEdge</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">Active Directory</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">API REST</span>
+                            <span class="bg-[#1F1F1F] text-gray-300 font-mono text-xs px-2 py-1 border border-[#2A2A2A] rounded-[2px]">ITSM</span>
+                        </div>
+                        <div class="min-h-[110px] flex flex-col justify-end mt-4 border-t border-[#2A2A2A] pt-4">
+                            <h4 class="font-semibold text-primary mb-4 font-heading uppercase text-sm tracking-wider">Resultados:</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Tempo criação</span>
+                                    <span class="font-bold text-lg counter" data-target="94">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Padronização</span>
+                                    <span class="font-bold text-lg counter" data-target="100">0%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wide">Integração ITSM</span>
+                                    <span class="font-bold text-sm text-primary font-mono uppercase">Automática</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SEÇÃO MEU PROCESSO -->
+        <section id="processo">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="text-white">Como entrego os projetos</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Atuo como parceiro de consultorias, portanto assumo a responsabilidade técnica e documental do projeto de RPA para o cliente final. 
+                        Todo o processo é transparente, profissional e com entrega de documentação completa.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Passo 1 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal" style="box-sizing: border-box;">
+                        <div class="bg-[#1F1F1F] p-4 rounded-full border border-primary mb-4">
+                            <i data-lucide="search" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">Imersão</h3>
+                        <p class="text-gray-400 text-sm">
+                            Participo de reuniões junto à consultoria e ao cliente final para entender os desafios e mapear o processo.
+                        </p>
+                    </div>
+                    <!-- Passo 2 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal" style="box-sizing: border-box;">
+                        <div class="bg-[#1F1F1F] p-4 rounded-full border border-primary mb-4">
+                            <i data-lucide="workflow" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">Documentação</h3>
+                        <p class="text-gray-400 text-sm">
+                            Elaboro o fluxo To-Be e produzo a documentação do projeto (PDD, SDD), garantindo alinhamento técnico.
+                        </p>
+                    </div>
+                    <!-- Passo 3 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal" style="box-sizing: border-box;">
+                        <div class="bg-[#1F1F1F] p-4 rounded-full border border-primary mb-4">
+                            <i data-lucide="bot" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">Desenvolvimento</h3>
+                        <p class="text-gray-400 text-sm">
+                            Desenvolvo o robô seguindo as melhores práticas, realizo testes completos e faço demonstrações.
+                        </p>
+                    </div>
+                    <!-- Passo 4 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal" style="box-sizing: border-box;">
+                        <div class="bg-[#1F1F1F] p-4 rounded-full border border-primary mb-4">
+                            <i data-lucide="rocket" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">Implantação</h3>
+                        <p class="text-gray-400 text-sm">
+                            Realizo o go-live, entrego a documentação final e ofereço suporte pós-implantação com profissionalismo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONTATO -->
+        <section id="contato" class="bg-[#0E0E0E]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-white">Vamos Trabalhar Juntos?</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Se sua consultoria busca um desenvolvedor confiável para projetos de RPA, envie uma mensagem e vamos conversar sobre como posso agregar valor aos seus projetos.
+                    </p>
+                </div>
+                <div class="max-w-xl mx-auto scroll-reveal bg-[#171717] p-8 border border-[#2A2A2A] rounded-[6px]">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="sr-only">Nome</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="w-full bg-[#1F1F1F] border border-[#2A2A2A] text-white rounded-[4px] px-4 py-3 focus:ring-1 focus:ring-[#F59E0B] focus:border-[#F59E0B] transition outline-none placeholder-gray-600 font-mono" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="w-full bg-[#1F1F1F] border border-[#2A2A2A] text-white rounded-[4px] px-4 py-3 focus:ring-1 focus:ring-[#F59E0B] focus:border-[#F59E0B] transition outline-none placeholder-gray-600 font-mono" placeholder="Seu e-mail">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Mensagem</label>
+                            <textarea name="message" id="message" rows="4" required class="w-full bg-[#1F1F1F] border border-[#2A2A2A] text-white rounded-[4px] px-4 py-3 focus:ring-1 focus:ring-[#F59E0B] focus:border-[#F59E0B] transition outline-none placeholder-gray-600 font-mono" placeholder="Conte sobre o projeto de RPA da sua consultoria..."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full btn-primary">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-[#000000] border-t border-[#2A2A2A]">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-gray-500 text-sm font-mono">&copy; 2025 SeuNome Aqui. Todos os direitos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="text-gray-500 hover:text-[#F59E0B] transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                     <a href="#" target="_blank" class="text-gray-500 hover:text-[#F59E0B] transition-colors">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Substituir os ícones do Lucide
+        lucide.createIcons();
+
+        // Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Animação de entrada ao rolar a página
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Opcional: parar de observar depois que a animação acontece
+                    // revealObserver.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animação de contagem dos números
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // velocidade da animação
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const originalText = counter.innerText;
+            // Ajuste: sufixo é tudo após o número (ex: %)
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            let current = 0;
+
+            const updateCount = () => {
+                const increment = Math.ceil(target / speed);
+                if (current < target) {
+                    current += increment;
+                    if (current > target) current = target;
+                    counter.innerText = prefix + current + suffix;
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = prefix + target + suffix;
+                }
+            };
+            updateCount();
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.8 });
+
+        counters.forEach(counter => {
+            // Inicializa o texto como 0 + sufixo
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            counter.innerText = prefix + '0' + suffix;
+            counterObserver.observe(counter);
+        });
+
+        // Animação de partículas no fundo do Herói - Cores Industriais
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                // Cor principal (Amarelo) para as partículas
+                let color = 'rgba(245, 158, 11, 0.8)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect(){
+            let opacityValue = 1;
+            for(let a = 0; a < particlesArray.length; a++){
+                for(let b = a; b < particlesArray.length; b++){
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width/7) * (canvas.height/7)){
+                        opacityValue = 1 - (distance/20000);
+                        // Cor secundária (Cinza) para as conexões, ou levemente amarelada
+                        ctx.strokeStyle = `rgba(156, 163, 175, ${opacityValue})`; 
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Use canvas dimensions
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+        
+        init();
+        animate();
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>
