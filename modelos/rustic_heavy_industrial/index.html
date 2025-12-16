@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeuNome Aqui | Área Profissional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Black Ops One (Stencil), Chakra Petch (Technical/Square) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* =========================================
+           RUSTIC HEAVY INDUSTRIAL SYSTEM
+           ========================================= */
+
+        :root {
+            --bg-main: #050505;       /* Void black */
+            --bg-surface: #121212;    /* Dark iron */
+            --bg-elevated: #1a1a1a;   
+            
+            --primary: #D84315;       /* Rust/Burnt Orange */
+            --primary-dim: #BF360C;   
+            --primary-bright: #FF5722; /* Molten metal */
+            
+            --secondary: #546E7A;     /* Blue Grey (Oxidized metal) */
+            
+            --text-main: #CFD8DC;     /* Dull steel text */
+            --text-muted: #607D8B;
+            
+            --border: #333333;
+        }
+
+        /* FORCE BRUTALIST SQUARES - NO ROUNDED CORNERS ALLOWED */
+        * {
+            border-radius: 0 !important;
+        }
+
+        /* Body & Background Texture */
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            /* Heavy Mesh Texture */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Typography - Heavy Industrial */
+        h1, h2, h3, .font-heading {
+            font-family: 'Black Ops One', cursive; /* Stencil */
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .font-mono, code {
+            font-family: 'Chakra Petch', monospace; 
+        }
+
+        /* H2 Specification */
+        h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            position: relative;
+            text-shadow: 4px 4px 0px #000;
+        }
+
+        /* Decorative Hazard Line for H2 */
+        h2::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 12px;
+            margin-top: 10px;
+            /* Hazard Stripes */
+            background: repeating-linear-gradient(
+                45deg,
+                var(--primary-dim),
+                var(--primary-dim) 10px,
+                #000 10px,
+                #000 20px
+            );
+            border: 2px solid #000;
+        }
+        
+        .text-center h2::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Component: Button (Heavy Duty) */
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-family: 'Black Ops One', cursive;
+            letter-spacing: 0.1em;
+            transition: all 0.1s ease;
+            border: 2px solid var(--primary-bright);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+        }
+
+        .btn-primary:hover {
+            color: #fff;
+            background: #000;
+            border-color: var(--primary-bright);
+            box-shadow: 2px 2px 0px rgba(0,0,0,1);
+            transform: translate(2px, 2px);
+        }
+        
+        /* Secondary Button (Wireframe) */
+        .btn-secondary {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #444;
+            color: var(--text-main);
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-family: 'Black Ops One', cursive;
+            letter-spacing: 0.1em;
+            transition: all 0.1s ease;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(216, 67, 21, 0.1);
+        }
+
+        /* Component: Card (Bolted Plate) */
+        .card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border);
+            padding: 32px;
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.2s;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.6); /* Heavy hard shadow */
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.9);
+            z-index: 10;
+        }
+
+        /* Screws/Rivets - replacing the dots */
+        .card::after {
+            content: "+";
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            color: #333;
+            font-weight: 900;
+            font-size: 1.5rem;
+            line-height: 1;
+            font-family: monospace;
+        }
+        .card::before {
+            content: "+";
+            position: absolute;
+            bottom: 6px;
+            left: 8px;
+            color: #333;
+            font-weight: 900;
+            font-size: 1.5rem;
+            line-height: 1;
+            font-family: monospace;
+        }
+        
+        /* Tech Tag Overrides */
+        .tech-tag {
+            background: #000;
+            border: 1px solid #333;
+            color: var(--text-muted);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 4px 8px;
+        }
+        
+        /* Utility Classes overrides */
+        .text-primary { color: var(--primary-bright) !important; }
+        .bg-primary { background-color: var(--primary) !important; }
+        .hover-text-primary:hover { color: var(--primary-bright) !important; }
+        
+        /* Layout overrides */
+        section {
+            padding: 120px 0;
+            border-bottom: 4px solid #000; /* Heavy separation */
+            position: relative;
+        }
+        
+        /* Add a "dashed line" overlay to section bottoms */
+        section::after {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-image: linear-gradient(to right, #222 50%, transparent 50%);
+            background-size: 20px 100%;
+        }
+        
+        /* Header glass effect removal -> Heavy metal header */
+        header {
+            background: #0a0a0a !important;
+            border-bottom: 2px solid var(--border) !important;
+        }
+
+        /* Mobile menu */
+        #mobile-menu {
+            background-color: #000;
+            border-bottom: 4px solid var(--primary);
+        }
+        
+        /* Form inputs */
+        input, textarea {
+            background: #080808 !important;
+            border: 2px solid #333 !important;
+            color: #fff !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        input:focus, textarea:focus {
+            border-color: var(--primary) !important;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.8) !important;
+            outline: none;
+        }
+
+        /* Scroll Reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hero Canvas */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .counter {
+             font-family: 'Black Ops One', monospace;
+             color: var(--primary-bright);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#D84315] selection:text-white">
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header class="fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="#" class="text-2xl text-white flex items-center h-12 font-heading tracking-wider">
+                <i data-lucide="wrench" class="w-6 h-6 text-primary mr-2"></i>
+                SeuNome<span class="text-primary">Aqui</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium h-12">
+                <a href="#sobre" class="text-gray-400 hover-text-primary transition-colors duration-200 uppercase tracking-widest font-heading font-bold">Sobre</a>
+                <a href="#projetos" class="text-gray-400 hover-text-primary transition-colors duration-200 uppercase tracking-widest font-heading font-bold">Projetos</a>
+                <a href="#processo" class="text-gray-400 hover-text-primary transition-colors duration-200 uppercase tracking-widest font-heading font-bold">Meu Processo</a>
+                <a href="#contato" class="btn-primary ml-2 no-underline text-xs">Contato</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white hover-text-primary">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#sobre" class="block text-center py-4 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase border-b border-[#222]">Sobre</a>
+            <a href="#projetos" class="block text-center py-4 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase border-b border-[#222]">Projetos</a>
+            <a href="#processo" class="block text-center py-4 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase border-b border-[#222]">Meu Processo</a>
+            <a href="#contato" class="block text-center py-4 px-4 text-sm text-gray-300 hover:bg-[#1F1F1F] hover-text-primary font-heading uppercase">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERÓI - APRESENTAÇÃO INICIAL -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden !py-0 !border-b-0">
+            <canvas id="hero-canvas"></canvas>
+            <!-- Overlay Vignette -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_90%)] pointer-events-none"></div>
+            
+            <div class="hero-content container mx-auto px-6 mt-16">
+                <!-- Tagline Decorative -->
+                <div class="mb-6 flex justify-center opacity-80">
+                    <span class="border border-[#D84315] text-[#D84315] px-4 py-1 text-xs font-bold tracking-[0.2em] uppercase bg-black/50">
+                        System Online // V.2.0.25
+                    </span>
+                </div>
+
+                <h1 id="headline-anim"
+                    class="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 max-w-5xl mx-auto font-heading uppercase drop-shadow-xl">
+                    Especialista em RPA com <span class="text-primary bg-black/40 px-2 border-b-4 border-[#D84315]">[Ferramenta]</span>
+                </h1>
+                <p id="headline-below" class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-light border-l-4 border-[#333] pl-6 text-left md:text-center md:border-l-0 md:pl-0">
+                    Sou especialista em RPA com <strong class="text-white">[Ferramenta]</strong>. Minha prioridade é eficiência bruta e automação robusta. Construo soluções que não param.
+                </p>
+                <div class="hero-btn flex flex-col md:flex-row justify-center items-center gap-6" >
+                    <a href="#sobre" class="btn-secondary text-lg w-full md:w-auto">
+                        <i data-lucide="cpu" class="w-4 h-4 mr-2 inline"></i> Me conheça
+                    </a>        
+                    <a href="#projetos" class="btn-primary text-lg w-full md:w-auto">
+                        Meus Projetos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-5 gap-12 items-start">
+                    <div class="md:col-span-2 scroll-reveal">
+                        <!-- Imagem com estilo Tech -->
+                        <div class="relative p-1 border-2 border-[#333] bg-[#000]">
+                             <img src="src/perfil.png" alt="Foto profissional" class="w-full grayscale hover:grayscale-0 transition-all duration-500"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x500/111111/333333?text=NO+IMG'">
+                            <!-- Detalhe decorativo nos cantos -->
+                            <div class="absolute top-[-4px] left-[-4px] w-6 h-6 border-t-4 border-l-4 border-primary"></div>
+                            <div class="absolute bottom-[-4px] right-[-4px] w-6 h-6 border-b-4 border-r-4 border-primary"></div>
+                            <!-- Tech lines -->
+                            <div class="absolute bottom-4 left-[-10px] bg-primary text-black text-[10px] font-bold px-2 py-1 -rotate-90 origin-bottom-left">ID: 8492-X</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 scroll-reveal">
+                        <h2 class="text-white mb-4">Sobre mim</h2>
+                        <div class="space-y-6 text-gray-400 text-lg leading-relaxed">
+                            <p>
+                                Sou <strong class="text-white">[SeuNome]</strong>. Construo robôs.
+                                Minha trajetória começou no chão de fábrica da TI em [ano] e evoluiu para arquitetura de automação de alta complexidade.
+                                Entendi cedo: <strong class="text-primary-bright">Processos manuais são falhas de sistema aguardando correção.</strong>
+                            </p>
+                            <p>
+                                Tenho domínio pesado em <strong class="text-white">[Ferramenta]</strong> e 
+                                <strong class="text-white">[Ferramenta]</strong>. Escrevo scripts para qualquer ambiente:
+                                <span class="text-sm font-mono text-primary">[Ferramenta] / [Ferramenta] / [Ferramenta]</span>.
+                            </p>
+                            <p class="border-l-4 border-primary pl-4 bg-[#111] py-2">
+                                Hoje, opero como <strong>[Cargo]</strong>, entregando [principal entrega] para operações críticas.
+                            </p>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mt-10 mb-6 font-heading uppercase tracking-wide flex items-center">
+                            <i data-lucide="wrench" class="w-5 h-5 mr-2 text-primary"></i> Arsenal Técnico
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <!-- Tags com estilo Tech Tag -->
+                            <span class="tech-tag">[Ferramenta]</span>
+                            <span class="tech-tag text-white bg-[#222]">[Ferramenta]</span>
+                            <span class="tech-tag">[Ferramenta]</span>
+                            <span class="tech-tag">[Ferramenta]</span>
+                            <span class="tech-tag text-primary border-primary">[Serviço]</span>
+                            <span class="tech-tag text-primary border-primary">[Serviço]</span>
+                            <span class="tech-tag">[Integração]</span>
+                            <span class="tech-tag">[Ferramenta]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS -->
+        <section id="projetos" class="bg-[#080808]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="text-white">Projetos Implantados</h2>
+                    <p class="text-gray-500 mt-2 max-w-2xl mx-auto font-mono text-sm uppercase tracking-widest">// Cases de sucesso com impacto mensurável</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Projeto 1 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#222]"></div> <!-- Top border fake -->
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-6">
+                                <i data-lucide="file-text" class="w-10 h-10 text-primary"></i>
+                                <span class="text-[10px] text-[#333] font-black">CS-01</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Processamento Fiscal</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                                Automação completa de entrada de notas fiscais. O robô lê PDFs, valida no SEFAZ e lança no ERP sem intervenção humana.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-2 items-start">
+                            <span class="tech-tag">AutomationEdge</span>
+                            <span class="tech-tag">OCR</span>
+                            <span class="tech-tag">SAP</span>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Tempo</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="77">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Erros</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Risco</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 2 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-6">
+                                <i data-lucide="receipt" class="w-10 h-10 text-primary"></i>
+                                <span class="text-[10px] text-[#333] font-black">CS-02</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Conciliação Bancária</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                                Varredura de extratos bancários de 15 bancos diferentes, padronização de dados e confronto com razão contábil.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-2 items-start">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Selenium</span>
+                            <span class="tech-tag">SQL</span>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Process.</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="80">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Erros</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Status</span>
+                                    <span class="block font-bold text-xs text-primary uppercase mt-1">Crítico</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                         <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-6">
+                                <i data-lucide="shield-check" class="w-10 h-10 text-primary"></i>
+                                <span class="text-[10px] text-[#333] font-black">CS-03</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Onboarding RH</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                                Provisionamento automático de acessos (AD, Email, ERP) para novos colaboradores baseado em tickets do ITSM.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-2 items-start">
+                            <span class="tech-tag">PowerShell</span>
+                            <span class="tech-tag">Active Directory</span>
+                            <span class="tech-tag">API</span>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">SLA</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="95">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Manual</span>
+                                    <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Padron.</span>
+                                    <span class="block font-bold text-xs text-primary uppercase mt-1">Total</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Projeto 4 -->
+                     <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                           <div class="flex justify-between items-start mb-6">
+                               <i data-lucide="brain-circuit" class="w-10 h-10 text-primary"></i>
+                               <span class="text-[10px] text-[#333] font-black">CS-04</span>
+                           </div>
+                           <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Análise Jurídica AI</h3>
+                           <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                               Triagem de documentos jurídicos utilizando LLM para classificar urgência e extrair dados chaves para planilhas.
+                           </p>
+                       </div>
+                       <div class="flex flex-wrap gap-2 mt-2 items-start">
+                           <span class="tech-tag">n8n</span>
+                           <span class="tech-tag">OpenAI</span>
+                           <span class="tech-tag">Supabase</span>
+                       </div>
+                       <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                           <div class="grid grid-cols-3 gap-2 text-center">
+                               <div>
+                                   <span class="block text-[10px] text-gray-500 uppercase">Triagem</span>
+                                   <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                               </div>
+                               <div>
+                                   <span class="block text-[10px] text-gray-500 uppercase">Precisão</span>
+                                   <span class="block font-bold text-xs text-primary uppercase mt-1">Alta</span>
+                               </div>
+                               <div>
+                                   <span class="block text-[10px] text-gray-500 uppercase">Econ.</span>
+                                   <span class="block font-bold text-xs text-primary uppercase mt-1">Signif.</span>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+
+                   <!-- Projeto 5 -->
+                   <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                        <div class="flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-6">
+                            <i data-lucide="package-search" class="w-10 h-10 text-primary"></i>
+                            <span class="text-[10px] text-[#333] font-black">CS-05</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Cadastro de Materiais</h3>
+                        <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                            Robô que consulta bases públicas para enriquecer cadastro de materiais no ERP, padronizando descrições e NCMs.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-2 items-start">
+                        <span class="tech-tag">UiPath</span>
+                        <span class="tech-tag">Web Scraping</span>
+                        <span class="tech-tag">ERP</span>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div>
+                                <span class="block text-[10px] text-gray-500 uppercase">Tempo</span>
+                                <span class="block font-bold text-lg counter text-white" data-target="93">0%</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-gray-500 uppercase">Erros</span>
+                                <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-gray-500 uppercase">Dados</span>
+                                <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 6 -->
+                <div class="card scroll-reveal flex flex-col justify-between h-full min-h-[480px]">
+                    <div class="flex flex-col flex-grow">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="server-cog" class="w-10 h-10 text-primary"></i>
+                        <span class="text-[10px] text-[#333] font-black">CS-06</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4 leading-tight font-heading uppercase">Monitoramento de Servidores</h3>
+                    <p class="text-gray-400 mb-8 text-sm leading-relaxed border-b border-[#222] pb-6">
+                        Automação de checkups diários em servidores, coleta de logs e abertura de chamados automáticos em caso de anomalia.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2 items-start">
+                    <span class="tech-tag">Shell Script</span>
+                    <span class="tech-tag">Zabbix</span>
+                    <span class="tech-tag">ServiceNow</span>
+                </div>
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-[#222]">
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div>
+                            <span class="block text-[10px] text-gray-500 uppercase">Uptime</span>
+                            <span class="block font-bold text-lg counter text-white" data-target="99">0%</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-gray-500 uppercase">Report</span>
+                            <span class="block font-bold text-lg counter text-white" data-target="100">0%</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-gray-500 uppercase">Auto</span>
+                            <span class="block font-bold text-xs text-primary uppercase mt-1">Total</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- SEÇÃO MEU PROCESSO -->
+        <section id="processo">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="text-white">Workflow Operacional</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto font-mono text-xs uppercase">// Metodologia rígida para resultados consistentes</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Passo 1 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal hover:bg-[#1a1a1a]">
+                        <div class="bg-black p-4 border border-primary mb-6 shadow-[0_0_15px_rgba(216,67,21,0.2)]">
+                            <i data-lucide="search" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">1. Imersão</h3>
+                        <p class="text-gray-500 text-xs leading-5">
+                            Análise profunda do processo. Identificação de gargalos e exceções. Mapeamento de terreno.
+                        </p>
+                    </div>
+                    <!-- Passo 2 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal hover:bg-[#1a1a1a]">
+                        <div class="bg-black p-4 border border-primary mb-6 shadow-[0_0_15px_rgba(216,67,21,0.2)]">
+                            <i data-lucide="file-code" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">2. Arquitetura</h3>
+                        <p class="text-gray-500 text-xs leading-5">
+                            Definição técnica. PDD/SDD. Escolha da ferramenta certa para a carga certa.
+                        </p>
+                    </div>
+                    <!-- Passo 3 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal hover:bg-[#1a1a1a]">
+                        <div class="bg-black p-4 border border-primary mb-6 shadow-[0_0_15px_rgba(216,67,21,0.2)]">
+                            <i data-lucide="hammer" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">3. Construção</h3>
+                        <p class="text-gray-500 text-xs leading-5">
+                            Desenvolvimento robusto. Tratamento de erros. Logs detalhados. Testes de estresse.
+                        </p>
+                    </div>
+                    <!-- Passo 4 -->
+                    <div class="card flex flex-col items-center text-center scroll-reveal hover:bg-[#1a1a1a]">
+                        <div class="bg-black p-4 border border-primary mb-6 shadow-[0_0_15px_rgba(216,67,21,0.2)]">
+                            <i data-lucide="rocket" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading uppercase tracking-wide">4. Deploy</h3>
+                        <p class="text-gray-500 text-xs leading-5">
+                            Implantação assistida. Monitoramento inicial (Hypercare). Entrega de chaves.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONTATO -->
+        <section id="contato" class="bg-[#050505]">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="scroll-reveal">
+                        <h2 class="text-white text-left">Iniciar Protocolo</h2>
+                        <p class="text-gray-400 mt-2 mb-8 font-light text-lg">
+                            Precisa de força de trabalho digital? Envie os parâmetros da missão.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center text-gray-400">
+                                <i data-lucide="mail" class="w-5 h-5 text-primary mr-4"></i>
+                                <span class="font-mono">contato@seunome.com</span>
+                            </div>
+                            <div class="flex items-center text-gray-400">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-primary mr-4"></i>
+                                <span class="font-mono">São Paulo, SP - Brasil</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scroll-reveal bg-[#121212] p-8 border-2 border-[#333] shadow-[8px_8px_0px_#111] relative">
+                        <!-- Decorative screws -->
+                        <div class="absolute top-2 left-2 text-[#333]">+</div>
+                        <div class="absolute top-2 right-2 text-[#333]">+</div>
+                        <div class="absolute bottom-2 left-2 text-[#333]">+</div>
+                        <div class="absolute bottom-2 right-2 text-[#333]">+</div>
+
+                        <form action="#" method="POST" class="space-y-6 mt-4">
+                            <div>
+                                <label for="name" class="sr-only">Nome</label>
+                                <input type="text" name="name" id="name" required class="w-full text-white px-4 py-4 placeholder-gray-600 font-mono text-sm" placeholder="IDENTIFICAÇÃO (NOME)">
+                            </div>
+                            <div>
+                                <label for="email" class="sr-only">Email</label>
+                                <input type="email" name="email" id="email" required class="w-full text-white px-4 py-4 placeholder-gray-600 font-mono text-sm" placeholder="CANAL DE CONTATO (EMAIL)">
+                            </div>
+                            <div>
+                                <label for="message" class="sr-only">Mensagem</label>
+                                <textarea name="message" id="message" rows="4" required class="w-full text-white px-4 py-4 placeholder-gray-600 font-mono text-sm" placeholder="DESCRIÇÃO DA SOLICITAÇÃO..."></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full btn-primary flex justify-center items-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i> Transmitir
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-[#000000] border-t-4 border-[#333] py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="text-left">
+                     <p class="text-gray-600 text-xs font-mono uppercase tracking-widest">System Status: Online</p>
+                     <p class="text-gray-600 text-xs font-mono mt-1">&copy; 2025 SeuNome. Todos os direitos reservados.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="text-gray-600 hover:text-[#D84315] transition-colors p-2 border border-[#333] hover:border-[#D84315] hover:bg-[#111]">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                     <a href="#" target="_blank" class="text-gray-600 hover:text-[#D84315] transition-colors p-2 border border-[#333] hover:border-[#D84315] hover:bg-[#111]">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Substituir os ícones do Lucide
+        lucide.createIcons();
+
+        // Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Animação de entrada ao rolar a página
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animação de contagem dos números
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            let current = 0;
+
+            const updateCount = () => {
+                const increment = Math.ceil(target / speed);
+                if (current < target) {
+                    current += increment;
+                    if (current > target) current = target;
+                    counter.innerText = prefix + current + suffix;
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = prefix + target + suffix;
+                }
+            };
+            updateCount();
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.8 });
+
+        counters.forEach(counter => {
+            const originalText = counter.innerText;
+            const match = originalText.match(/^(\D*)(-?\d+)(\D*)$/);
+            const prefix = match ? match[1] : '';
+            const suffix = match ? match[3] : '';
+            counter.innerText = prefix + '0' + suffix;
+            counterObserver.observe(counter);
+        });
+
+        // Animação de partículas no fundo do Herói - CORES RUSTICAS
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.rect(this.x, this.y, this.size, this.size); // Square particles for industrial feel
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 12000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 3) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .2) - .1;
+                let directionY = (Math.random() * .2) - .1;
+                // Ember / Spark colors
+                let color = Math.random() > 0.5 ? 'rgba(216, 67, 21, 0.6)' : 'rgba(80, 80, 80, 0.4)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect(){
+            let opacityValue = 1;
+            for(let a = 0; a < particlesArray.length; a++){
+                for(let b = a; b < particlesArray.length; b++){
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width/7) * (canvas.height/7)){
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(100, 100, 100, ${opacityValue * 0.5})`; 
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+        
+        init();
+        animate();
+
+         //Botão do Whatsapp
+        (function () {
+    var options = {
+  "base": {
+    "selectedChannels": [
+      "whatsapp"
+    ],
+    "config": null
+  },
+  "customize": {
+    "buttonColor": "#54b64f",
+    "buttonImage": null,
+    "buttonStyle": "classic",
+    "buttonText": "Contact Us",
+    "closeText": "Close",
+    "animationEnabled": true,
+    "animationType": "bounce",
+    "borderEnabled": false,
+    "notificationEnabled": false,
+    "backgroundStyle": "solid",
+    "buttonSize": 60,
+    "shadow": 0.4,
+    "position": "right",
+    "shiftX": 0,
+    "shiftY": 0,
+    "showMode": "all",
+    "showOn": "",
+    "dontShowOn": ""
+  },
+  "boost": {
+    "greetingEnabled": false,
+    "displayFrequency": "every_3_hours",
+    "greetingDelay": 3,
+    "startChatText": "Fale comigo!",
+    "greetingMessage": "Olá! Gostaria de descobrir como cortar gastos e aumentar a produtividade em sua empresa?",
+    "mirrorEnabled": true,
+    "avatarImage": null,
+    "agentName": "SeuNome",
+    "agentPosition": "Desenvolvedor",
+    "callToAction": "Vamos conversar! 👋",
+    "googleAnalyticsEnabled": false,
+    "websiteUrl": ""
+  },
+  "apps": {
+    "whatsapp": {
+      "numbers": [
+        "+55_SEU_NÚMERO"
+      ],
+      "globalConfig": {
+        "buttonColor": "#4dc247",
+        "hoverText": "WhatsApp",
+        "buttonImage": "",
+        "formTitle": "Start a conversation",
+        "popupSubtitle": "Click one of our members below to chat"
+      },
+      "agentConfigs": [
+        {
+          "agentName": "",
+          "agentPosition": "",
+          "preFilledMessage": "Hi",
+          "agentAvatar": ""
+        }
+      ]
+    },
+    "youtube": {
+      "videoLink": "",
+      "globalConfig": {
+        "buttonColor": "#ff0000",
+        "hoverText": "YouTube",
+        "buttonImage": "",
+        "desktopDisplay": true,
+        "mobileDisplay": true
+      }
+    }
+  },
+  "generic": {
+    "messenger": {
+      "buttonColor": "#006AFF",
+      "hoverText": "Messenger",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "telegram": {
+      "buttonColor": "#229ED9",
+      "hoverText": "Telegram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "instagram": {
+      "buttonColor": "#E4405F",
+      "hoverText": "Instagram",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "skype": {
+      "buttonColor": "#00AFF0",
+      "hoverText": "Skype",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "linkedin": {
+      "buttonColor": "#0A66C2",
+      "hoverText": "LinkedIn",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "xCom": {
+      "buttonColor": "#000000",
+      "hoverText": "X.com",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "waze": {
+      "buttonColor": "#33CCFF",
+      "hoverText": "Waze",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "vkontakte": {
+      "buttonColor": "#0077FF",
+      "hoverText": "VKontakte",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "slack": {
+      "buttonColor": "#4A154B",
+      "hoverText": "Slack",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "tiktok": {
+      "buttonColor": "#000000",
+      "hoverText": "TikTok",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "discord": {
+      "buttonColor": "#5865F2",
+      "hoverText": "Discord",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "teams": {
+      "buttonColor": "#6264A7",
+      "hoverText": "Teams",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "googleMaps": {
+      "buttonColor": "#4285F4",
+      "hoverText": "Google Maps",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "kakaotalk": {
+      "buttonColor": "#FEE500",
+      "hoverText": "KakaoTalk",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "wechat": {
+      "buttonColor": "#07C160",
+      "hoverText": "WeChat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "line": {
+      "buttonColor": "#00C300",
+      "hoverText": "LINE",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "viber": {
+      "buttonColor": "#7360F2",
+      "hoverText": "Viber",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "snapchat": {
+      "buttonColor": "#FFEA00",
+      "hoverText": "Snapchat",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "customLink": {
+      "buttonColor": "#129BF4",
+      "hoverText": "Custom Link",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "email": {
+      "buttonColor": "#FF6633",
+      "hoverText": "Email",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "sms": {
+      "buttonColor": "#2F97F3",
+      "hoverText": "SMS",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    },
+    "call": {
+      "buttonColor": "#03C4A0",
+      "hoverText": "Call",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": true
+    },
+    "appleMessage": {
+      "buttonColor": "#0E7CF4",
+      "hoverText": "Apple Messages",
+      "buttonImage": "",
+      "desktopDisplay": true,
+      "mobileDisplay": false,
+      "link": "",
+      "openChatIn": "desktop",
+      "customText": "",
+      "enabledQrCode": false
+    }
+  },
+  "displayRules": {
+    "showMode": "all",
+    "include": [],
+    "exclude": []
+  },
+  "meta": {
+    "version": 1
+  }
+};
+    window.ButtonKitWidgetOptions = window.ButtonKitWidgetOptions || [];
+    window.ButtonKitWidgetOptions.push(options);
+    var script = document.createElement('script');
+    script.src = "https://waplus.oss-us-west-1.aliyuncs.com/mix_deck/widget-loader.min.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute('data-buttonkit', 'widget-loader');
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(script);
+    }
+  })();
+    </script>
+</body>
+</html>
